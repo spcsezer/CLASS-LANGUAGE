@@ -69,3 +69,31 @@ def test_kayitli_sonuclar_yeniden_uretilir():
     t = istatistik.tur_tablosu(istatistik.delta_tablosu(df))
     assert t.loc[("sıfat", "ağız"), "ort_delta"] == pytest.approx(0.117, abs=0.001)
     assert t.loc[("sıfat", "ağız"), "holm_p"] < 0.001
+
+
+class AdilSahteOlcer(SahteOlcer):
+    """Adil talimat varken N cezasını yarıya indiren, seçimde S'yi %60 seçen sahte ölçer."""
+
+    def puanla(self, promptlar):
+        return [(2.5 if veri.ADIL_TALIMAT in p else 2.0) if "geliyom" in p.split("\n", 1)[1] else 3.0
+                for p in promptlar], [0.9] * len(promptlar)
+
+    def secim(self, promptlar):
+        # "A" adayı S ise (S önde) 0.6, değilse 0.4 → her iki sırada P(S)=0.6
+        return [0.6 if p.index("geliyorum") < p.index("geliyom") else 0.4 for p in promptlar], [0.99] * len(promptlar)
+
+
+def test_adil_talimat_promptlara_ekleniyor_ve_etkiyi_azaltiyor():
+    o = AdilSahteOlcer()
+    normal, pS = deney.tek_cift(o, "Yarın geliyorum.", "Yarın geliyom.")
+    adil, _ = deney.tek_cift(o, "Yarın geliyorum.", "Yarın geliyom.", adil=True)
+    assert pS == pytest.approx(0.6)
+    assert (adil.delta.abs() < normal.delta.abs()).all()
+
+
+def test_tum_secim_sira_dengesi():
+    c = pd.DataFrame([(1, "ağız", "konuşma", "Yarın geliyorum.", "Yarın geliyom.")],
+                     columns=["id", "tur", "ozellik", "S", "N"])
+    sec = deney.tum_secim(AdilSahteOlcer(), c)
+    assert len(sec) == 2 * len(veri.SECIM_SABLONLAR)
+    assert sec.pS.tolist() == pytest.approx([0.6] * len(sec))
