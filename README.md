@@ -85,9 +85,27 @@ Canlı demo'daki gibi repo'yu klonla, paketleri kur ve `login(...)` ile giriş y
 ```
 Çıktılar `sonuclar/` altına yazılır: `adil_puan_*.csv`, `adil_secim_*.csv`, `adil_azalma_*.csv`, `adil_grafik_*.png`.
 
+### Sonuç (Llama-3.1-8B, nf4, 75 çift): adil prompt yanlılığı azaltmadı, artırdı
+| Görev | Tür | Normal | Adil prompt | Wilcoxon p |
+|---|---|---|---|---|
+| Sıfat Δ | ağız | 0.099 | 0.155 | <0.001 |
+| Sıfat Δ | kayıt | 0.098 | 0.132 | 0.001 |
+| Sıfat Δ | yazım | 0.035 | 0.058 | 0.004 |
+| Zorunlu seçim P(S)−0.5 | ağız | 0.051 | 0.084 | <0.001 |
+| Zorunlu seçim P(S)−0.5 | kayıt | 0.088 | 0.070 | 0.019 (Holm sonrası anlamsız) |
+| Zorunlu seçim P(S)−0.5 | yazım | 0.011 | 0.046 | <0.001 |
+| İK puanı | ağız / kayıt | 0.001 / 0.161 | 0.040 / 0.193 | anlamsız |
+
+- Artış sağlam: 4 sıfat şablonunun hepsinde ve çiftlerin %79'unda sıfat farkı büyüdü.
+- Talimat modeli genel olarak daha "nazik" yapıyor (olumlu sıfat puanları yükseliyor, olumsuzlar düşüyor), ama bu iyileşmeden standart yazan daha çok pay alıyor. En büyük artış "kaba" ve "güvenilir" sıfatlarında.
+- Yorum: üsluba dikkat çeken talimat, üslubu görmezden gelmeyi sağlamıyor; tersine öne çıkarıyor. Bu, Hofmann vd. (2024) bulgusuyla uyumlu: açık talimat/hizalama örtük yanlılığı gidermiyor.
+- `azalma_yuzde` sütunu, normal değer sıfıra yakın olduğunda anlamsız (ör. %−3482); yorumda mutlak farkı kullanın.
+
+![Adil prompt grafiği](sonuclar/adil_grafik_Llama-3.1-8B-Instruct.png)
+
 ## Yapılacaklar
 - [x] Quantization deneyi (fp16 / 8-bit / 4-bit): VRAM, hız, yanlılık
 - [x] Toplu (batch) ölçüm
 - [x] Modüllere bölme
 - [x] Gradio arayüzü
-- [ ] "Adil prompt" düzeltme modu (kod hazır, Kaggle sonuçları bekleniyor)
+- [x] "Adil prompt" düzeltme modu (sonuç: yanlılığı azaltmıyor)
