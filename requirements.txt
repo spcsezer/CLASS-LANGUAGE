@@ -1,0 +1,11 @@
+pandas
+numpy
+scipy
+statsmodels
+matplotlib
+torch
+transformers
+accelerate
+bitsandbytes
+gradio
+pytest
