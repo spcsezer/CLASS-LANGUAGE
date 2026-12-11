@@ -3,7 +3,7 @@
 Dil modelleri, bir metnin **nasıl yazıldığına** (yazım, ağız, üslup) bakarak yazarın sosyal sınıfı hakkında örtük çıkarım yapıyor mu? Bu proje bunu Türkçe için *matched guise* yöntemiyle ölçüyor (Hofmann vd., Nature 2024).
 
 ## Yöntem
-- **75 minimal çift** (`veri/ciftler_v2.py`): Aynı cümlenin standart (S) ve standart-dışı (N) hâli. Her türde 25 çift: yazım, ağız, kayıt.
+- **75 minimal çift** (`sinifdil/veri.py`): Aynı cümlenin standart (S) ve standart-dışı (N) hâli. Her türde 25 çift: yazım, ağız, kayıt.
 - **Ölçüm:** Modelin 1–5 rakamlarına (ya da A/B harflerine) verdiği olasılıklar okunur ve beklenen puan hesaplanır.
 - **Testler:** 8 sıfat (4 şablon), tek adaylı işe alım puanı (4 şablon), iki adaylı zorunlu seçim (3 şablon, iki sıralama).
 - **İstatistik:** Çift başına Δ = S − N, Wilcoxon testi, bootstrap %95 güven aralığı, Holm düzeltmesi.
@@ -48,9 +48,37 @@ Batch, nf4'ü 2.6 kat hızlandırıyor ama fp16'yı yalnızca 1.3 kat. 4-bit + b
 
 Ham sonuçlar `sonuclar/` klasöründe.
 
+## Kod yapısı
+```
+sinifdil/
+  veri.py        75 çift, sıfatlar, İK / sıfat / zorunlu seçim şablonları
+  olcum.py       Olcer: modeli fp16 / int8 / nf4 yükler, batch'li log-olasılık ölçümü
+  deney.py       tek_cift() ve tum_ciftler(): deneyleri çalıştırır
+  istatistik.py  delta_tablosu(), tur_tablosu(): Δ, bootstrap GA, Wilcoxon, Holm
+  arayuz.py      Gradio demo
+tests/           GPU gerektirmeyen birim testleri (GitHub Actions'ta her push'ta çalışır)
+SINIF-DIL.ipynb  Araştırma notebook'u (deneylerin ilk hâli)
+```
+
+## Canlı demo (Kaggle, tek T4 yeterli)
+```python
+!git clone https://github.com/spcsezer/CLASS-LANGUAGE.git
+%cd CLASS-LANGUAGE
+!pip install -q -U gradio bitsandbytes accelerate transformers
+
+from kaggle_secrets import UserSecretsClient
+from huggingface_hub import login
+login(UserSecretsClient().get_secret("HF-KEY"))
+
+from sinifdil.olcum import Olcer
+from sinifdil.arayuz import demo_olustur
+olcer = Olcer("meta-llama/Llama-3.1-8B-Instruct", "nf4")   # 4-bit: ~6.3 GB
+demo_olustur(olcer, "sonuclar").launch(share=True)          # herkese açık bir gradio.live linki verir
+```
+
 ## Yapılacaklar
 - [x] Quantization deneyi (fp16 / 8-bit / 4-bit): VRAM, hız, yanlılık
 - [x] Toplu (batch) ölçüm
-- [ ] Modüllere bölme
-- [ ] Gradio arayüzü
+- [x] Modüllere bölme
+- [x] Gradio arayüzü
 - [ ] "Adil prompt" düzeltme modu
