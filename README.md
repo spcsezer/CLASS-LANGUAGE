@@ -29,6 +29,18 @@ Modeller ağız ve gündelik üslupla yazan kişiyi daha olumsuz değerlendiriyo
 
 ![Quantization grafiği](sonuclar/quant_grafik_Llama-3.1-8B-Instruct.png)
 
+### Toplu (batch) ölçüm
+| Ayar | Hız (ölçüm/sn) | Tepe bellek |
+| --- | --- | --- |
+| fp16, batch 1 | 10.2 | 16.1 GB |
+| fp16, batch 16 | 13.6 | 16.8 GB |
+| nf4, batch 1 | 4.8 | 6.3 GB |
+| nf4, batch 32 | 12.4 | 7.5 GB |
+
+Batch, nf4'ü 2.6 kat hızlandırıyor ama fp16'yı yalnızca 1.3 kat. 4-bit + batch 32 kombinasyonu, fp16 + batch 1'den daha hızlı ve yarıdan az bellek kullanıyor. Batch'li puanlar batch 1 ile aynı (en büyük fark 0.02, fp16 yuvarlama payı).
+
+![Batch grafiği](sonuclar/batch_grafik_Llama-3.1-8B-Instruct.png)
+
 ## Çalıştırma (Kaggle)
 1. Settings: GPU T4 x2, Internet açık. Secrets bölümüne `HF-KEY` adıyla Hugging Face token'ını ekle. Llama için lisansın kabul edilmiş olması gerekiyor.
 2. `SINIF-DIL.ipynb`: Cell 1'i çalıştır, kernel'ı yeniden başlat, sonra Cell 2–12'yi çalıştır. Model değiştirmek için kernel'ı yeniden başlat, Cell 3'te `MODEL_ID` değerini değiştir ve aynı hücreleri tekrar çalıştır. İki model de bitince Cell 13'ü çalıştır.
@@ -38,7 +50,7 @@ Ham sonuçlar `sonuclar/` klasöründe.
 
 ## Yapılacaklar
 - [x] Quantization deneyi (fp16 / 8-bit / 4-bit): VRAM, hız, yanlılık
-- [ ] Toplu (batch) ölçüm
+- [x] Toplu (batch) ölçüm
 - [ ] Modüllere bölme
 - [ ] Gradio arayüzü
 - [ ] "Adil prompt" düzeltme modu
