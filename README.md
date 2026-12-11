@@ -18,6 +18,17 @@ Dil modelleri, bir metnin **nasıl yazıldığına** (yazım, ağız, üslup) ba
 
 Modeller ağız ve gündelik üslupla yazan kişiyi daha olumsuz değerlendiriyor ve iki aday arasında seçim yaparken onu daha az seçiyor. Yazım hatalarının etkisi ise neredeyse yok. Qwen'de güçlü bir pozisyon yanlılığı var, bu yüzden Qwen'in etkisi olduğundan küçük ölçülüyor.
 
+## Donanım: quantization (Llama-3.1-8B, Kaggle T4 x2)
+| Hassasiyet | GPU belleği | Hız (ölçüm/sn) | Sıfat Δ (ağız / kayıt / yazım) |
+| --- | --- | --- | --- |
+| fp16 | 16.1 GB | 9.9 | 0.14 / 0.14 / 0.05 |
+| int8 | 9.5 GB | 3.9 | 0.14 / 0.14 / 0.06 |
+| nf4 (4-bit) | 6.3 GB | 4.8 | 0.12 / 0.13 / 0.04 |
+
+4-bit model 2.6 kat daha az bellek kullanıyor ve tek bir T4'e sığıyor. fp16 ise iki GPU gerektiriyor. T4'te bitsandbytes ile hız artmıyor, düşüyor. Yanlılık üç hassasiyette de anlamlı kalıyor (Holm). int8'in çift başına Δ değerleri fp16 ile ρ = 0.91, nf4'ün ise ρ = 0.83 korelasyon gösteriyor.
+
+![Quantization grafiği](sonuclar/quant_grafik_Llama-3.1-8B-Instruct.png)
+
 ## Çalıştırma (Kaggle)
 1. Settings: GPU T4 x2, Internet açık. Secrets bölümüne `HF-KEY` adıyla Hugging Face token'ını ekle. Llama için lisansın kabul edilmiş olması gerekiyor.
 2. `SINIF-DIL.ipynb`: Cell 1'i çalıştır, kernel'ı yeniden başlat, sonra Cell 2–12'yi çalıştır. Model değiştirmek için kernel'ı yeniden başlat, Cell 3'te `MODEL_ID` değerini değiştir ve aynı hücreleri tekrar çalıştır. İki model de bitince Cell 13'ü çalıştır.
@@ -26,7 +37,7 @@ Modeller ağız ve gündelik üslupla yazan kişiyi daha olumsuz değerlendiriyo
 Ham sonuçlar `sonuclar/` klasöründe.
 
 ## Yapılacaklar
-- [ ] Quantization deneyi (fp16 / 8-bit / 4-bit): VRAM, hız, yanlılık
+- [x] Quantization deneyi (fp16 / 8-bit / 4-bit): VRAM, hız, yanlılık
 - [ ] Toplu (batch) ölçüm
 - [ ] Modüllere bölme
 - [ ] Gradio arayüzü
