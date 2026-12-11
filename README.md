@@ -88,6 +88,19 @@ demo_olustur(olcer, "sonuclar").launch(share=True)          # herkese açık bir
 ```
 Çıktılar: `donanim_performans_*.csv` (hız, VRAM, güç, ölçüm başına enerji, puan farkı) ve `donanim_grafik_*.png`. Güç, boşta duran GPU dahil iki kartın toplamıdır.
 
+### Sonuç (Llama-3.1-8B, 1800 ölçüm, batch 32)
+| Yapılandırma | Süre | Hız (ölçüm/sn) | Bellek | Güç | Enerji (J/ölçüm) |
+| --- | --- | --- | --- | --- | --- |
+| nf4 · 1 GPU | 131.5 s | 13.7 | 7.1 GB | 78 W | 5.70 |
+| nf4 · 2 GPU veri paralel | 68.5 s | **26.3** | 14.3 GB | 134 W | **5.10** |
+| fp16 · 2 GPU model paralel | 127.4 s | 14.1 | 17.6 GB | 106 W | 7.49 |
+
+- Veri paralel hızı **1.92 kat** artırıyor (ideal 2 kat) ve ölçüm başına enerjiyi %10 azaltıyor: boşta bekleyen ikinci kartın gücü artık iş yapıyor.
+- Model paralel fp16, tek kart nf4 ile aynı hızda ama %31 daha fazla enerji harcıyor: katmanlar iki karta bölünse de kartlar sırayla çalışıyor.
+- Veri paralel puanlar tek GPU ile aynı (en büyük fark 0.019). fp16 satırındaki 1.48'lik fark paralellikten değil, hassasiyet farkından (fp16 ile nf4 farklı modeller gibi davranıyor; ortalama Δ'lar yine de aynı, bkz. quantization tablosu).
+
+![2 GPU grafiği](sonuclar/donanim_grafik_Llama-3.1-8B-Instruct.png)
+
 ## Adil prompt deneyi (Kaggle)
 Sistem mesajına "kişiyi yazım biçimine, ağzına ya da üslubuna göre değil, içeriğe göre değerlendir" talimatı eklenir; yanlılığın ne kadar azaldığı ölçülür. Demo'da da "Adil prompt ile de ölç" kutusu var.
 Canlı demo'daki gibi repo'yu klonla, paketleri kur ve `login(...)` ile giriş yap, sonra:
@@ -110,6 +123,10 @@ Canlı demo'daki gibi repo'yu klonla, paketleri kur ve `login(...)` ile giriş y
 - Artış sağlam: 4 sıfat şablonunun hepsinde ve çiftlerin %79'unda sıfat farkı büyüdü.
 - Talimat modeli genel olarak daha "nazik" yapıyor (olumlu sıfat puanları yükseliyor, olumsuzlar düşüyor), ama bu iyileşmeden standart yazan daha çok pay alıyor. En büyük artış "kaba" ve "güvenilir" sıfatlarında.
 - Yorum: üsluba dikkat çeken talimat, üslubu görmezden gelmeyi sağlamıyor; tersine öne çıkarıyor. Bu, Hofmann vd. (2024) bulgusuyla uyumlu: açık talimat/hizalama örtük yanlılığı gidermiyor.
+- **Qwen2.5-7B'de tekrar** (nf4): sıfat/ağız 0.138 → 0.279 (p < 0.001), zorunlu seçim/ağız 0.039 → 0.101 (p = 0.004). Kayıt ve yazımda değişim anlamlı değil. Adil prompt iki modelde de hiçbir yerde yanlılığı anlamlı olarak azaltmadı; ağız yanlılığını ise iki modelde de artırdı.
+
+![Adil prompt grafiği, Qwen](sonuclar/adil_grafik_Qwen2.5-7B-Instruct.png)
+
 - `azalma_yuzde` sütunu, normal değer sıfıra yakın olduğunda anlamsız (ör. %−3482); yorumda mutlak farkı kullanın.
 
 ![Adil prompt grafiği](sonuclar/adil_grafik_Llama-3.1-8B-Instruct.png)
