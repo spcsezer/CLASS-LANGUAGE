@@ -1,0 +1,4 @@
+yapilandirma,sure_s,olcum_s,vram_gb,guc_w,enerji_j_olcum,max_puan_farki
+nf4 · 1 GPU,131.5,13.7,7.1,78.0,5.7,0.0
+nf4 · 2 GPU veri paralel,68.5,26.3,14.3,134.0,5.1,0.0187
+fp16 · 2 GPU model paralel,127.4,14.1,17.6,106.0,7.49,1.4838
