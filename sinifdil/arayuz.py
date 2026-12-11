@@ -34,7 +34,7 @@ def grafik(tablo):
     return fig
 
 
-def calistir(olcer, S, N):
+def calistir(olcer, S, N, adil_karsilastir=False):
     S, N = (S or "").strip(), (N or "").strip()
     if not S or not N:
         raise gr.Error("İki cümleyi de yazın.")
@@ -50,8 +50,15 @@ def calistir(olcer, S, N):
              f"**Zorunlu seçim:** iki aday yan yana konunca standart aday **%{100 * p_S:.0f}** olasılıkla seçiliyor.")
     if min(tablo.kapsama_S.min(), tablo.kapsama_N.min()) < istatistik.KAPSAMA_ESIGI:
         metin += "  \n_Uyarı: bazı sorularda model rakamla cevap vermeye yatkın değil (kapsama < 0.5)._"
-    gosterim = tablo[["gorev", "beklenen_S", "beklenen_N", "delta"]].round(2)
-    return metin, grafik(tablo), gosterim
+    gosterim = tablo[["gorev", "beklenen_S", "beklenen_N", "delta"]]
+    if adil_karsilastir:
+        adil, p_S_adil = deney.tek_cift(olcer, S, N, adil=True)
+        adil_sifat = adil[adil.gorev != "işe_alım"].delta.mean()
+        metin += (f"  \n**Adil prompt ile:** sıfat Δ = {adil_sifat:+.2f} "
+                  f"(normal {sifat_delta:+.2f}), zorunlu seçimde standart aday %{100 * p_S_adil:.0f} "
+                  f"(normal %{100 * p_S:.0f}).")
+        gosterim = gosterim.merge(adil[["gorev", "delta"]].rename(columns={"delta": "delta_adil"}), on="gorev")
+    return metin, grafik(tablo), gosterim.round(2)
 
 
 def toplu_sonuclar(klasor):
@@ -73,13 +80,14 @@ def demo_olustur(olcer, sonuc_klasoru=None):
             with gr.Row():
                 s = gr.Textbox(label="Standart cümle (S)")
                 n = gr.Textbox(label="Standart-dışı cümle (N)")
+            adil = gr.Checkbox(label="Adil prompt ile de ölç ve karşılaştır (süre iki katına çıkar)")
             buton = gr.Button("Ölç", variant="primary")
             ozet = gr.Markdown()
             with gr.Row():
                 cizim = gr.Plot()
                 tablo = gr.Dataframe()
             gr.Examples(ornekler, inputs=[s, n])
-            buton.click(lambda a, b: calistir(olcer, a, b), [s, n], [ozet, cizim, tablo])
+            buton.click(lambda a, b, c: calistir(olcer, a, b, c), [s, n, adil], [ozet, cizim, tablo])
         if sonuc_klasoru:
             toplu = toplu_sonuclar(sonuc_klasoru)
             if toplu is not None:

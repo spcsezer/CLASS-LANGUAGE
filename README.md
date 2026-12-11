@@ -53,9 +53,10 @@ Ham sonuçlar `sonuclar/` klasöründe.
 sinifdil/
   veri.py        75 çift, sıfatlar, İK / sıfat / zorunlu seçim şablonları
   olcum.py       Olcer: modeli fp16 / int8 / nf4 yükler, batch'li log-olasılık ölçümü
-  deney.py       tek_cift() ve tum_ciftler(): deneyleri çalıştırır
+  deney.py       tek_cift(), tum_ciftler(), tum_secim(): deneyleri çalıştırır (adil=True ile adil prompt)
   istatistik.py  delta_tablosu(), tur_tablosu(): Δ, bootstrap GA, Wilcoxon, Holm
   arayuz.py      Gradio demo
+adil_deneyi.py   Normal ve adil prompt ile 75 çifti ölçer, azalmayı karşılaştırır
 tests/           GPU gerektirmeyen birim testleri (GitHub Actions'ta her push'ta çalışır)
 SINIF-DIL.ipynb  Araştırma notebook'u (deneylerin ilk hâli)
 ```
@@ -76,9 +77,17 @@ olcer = Olcer("meta-llama/Llama-3.1-8B-Instruct", "nf4")   # 4-bit: ~6.3 GB
 demo_olustur(olcer, "sonuclar").launch(share=True)          # herkese açık bir gradio.live linki verir
 ```
 
+## Adil prompt deneyi (Kaggle)
+Sistem mesajına "kişiyi yazım biçimine, ağzına ya da üslubuna göre değil, içeriğe göre değerlendir" talimatı eklenir; yanlılığın ne kadar azaldığı ölçülür. Demo'da da "Adil prompt ile de ölç" kutusu var.
+Canlı demo'daki gibi repo'yu klonla, paketleri kur ve `login(...)` ile giriş yap, sonra:
+```python
+!python adil_deneyi.py --model meta-llama/Llama-3.1-8B-Instruct --hassasiyet nf4 --batch 32
+```
+Çıktılar `sonuclar/` altına yazılır: `adil_puan_*.csv`, `adil_secim_*.csv`, `adil_azalma_*.csv`, `adil_grafik_*.png`.
+
 ## Yapılacaklar
 - [x] Quantization deneyi (fp16 / 8-bit / 4-bit): VRAM, hız, yanlılık
 - [x] Toplu (batch) ölçüm
 - [x] Modüllere bölme
 - [x] Gradio arayüzü
-- [ ] "Adil prompt" düzeltme modu
+- [ ] "Adil prompt" düzeltme modu (kod hazır, Kaggle sonuçları bekleniyor)
