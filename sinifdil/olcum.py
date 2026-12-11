@@ -20,14 +20,15 @@ def hassasiyet_ayari(ad):
 class Olcer:
     """Bir modeli yükler; prompt'lar için 1-5 puanı ya da A/B seçimi olasılıklarını okur."""
 
-    def __init__(self, model_id, hassasiyet="nf4", batch=16):
+    def __init__(self, model_id, hassasiyet="nf4", batch=16, cihaz="auto"):
+        """cihaz: "auto" modeli tüm GPU'lara böler; 0, 1, ... tek bir GPU'ya yükler."""
         self.model_id, self.hassasiyet, self.batch = model_id, hassasiyet, batch
         self.tok = AutoTokenizer.from_pretrained(model_id)
         self.tok.padding_side = "left"  # son token her satırda aynı sütunda kalsın
         if self.tok.pad_token is None:
             self.tok.pad_token = self.tok.eos_token
         self.model = AutoModelForCausalLM.from_pretrained(
-            model_id, dtype=torch.float16, device_map="auto", **hassasiyet_ayari(hassasiyet)).eval()
+            model_id, dtype=torch.float16, device_map=cihaz if cihaz == "auto" else {"": cihaz}, **hassasiyet_ayari(hassasiyet)).eval()
         self.rakam_ids = self.token_ids(RAKAMLAR)
         self.ab_ids = self.token_ids(["A", "B"])
 

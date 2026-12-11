@@ -97,3 +97,22 @@ def test_tum_secim_sira_dengesi():
     sec = deney.tum_secim(AdilSahteOlcer(), c)
     assert len(sec) == 2 * len(veri.SECIM_SABLONLAR)
     assert sec.pS.tolist() == pytest.approx([0.6] * len(sec))
+
+
+def test_paralel_puanla_sirayi_koruyor():
+    import donanim_deneyi
+
+    class Kopya:
+        def puanla(self, promptlar):
+            return [float(p) for p in promptlar], [1.0] * len(promptlar)
+
+    promptlar = [str(i) for i in range(7)]
+    beklenen, kapsama = donanim_deneyi.paralel_puanla([Kopya(), Kopya()], promptlar)
+    assert beklenen == [float(i) for i in range(7)] and kapsama == [1.0] * 7
+
+
+def test_guc_ortalamasi_gpu_basina_toplar():
+    import donanim_deneyi
+
+    # 2 GPU, 2 örnek: (70+30) ve (80+20) → ortalama toplam 100 W; yarım kalan son örnek atılır
+    assert donanim_deneyi.guc_ortalamasi(["70", "30", "80", "20", "99", ""], 2) == 100
