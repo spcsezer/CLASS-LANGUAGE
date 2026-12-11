@@ -56,6 +56,7 @@ sinifdil/
   deney.py       tek_cift(), tum_ciftler(), tum_secim(): deneyleri çalıştırır (adil=True ile adil prompt)
   istatistik.py  delta_tablosu(), tur_tablosu(): Δ, bootstrap GA, Wilcoxon, Holm
   arayuz.py      Gradio demo
+donanim_deneyi.py  1 GPU / 2 GPU, veri paralel / model paralel: hız, bellek, güç, enerji
 adil_deneyi.py   Normal ve adil prompt ile 75 çifti ölçer, azalmayı karşılaştırır
 tests/           GPU gerektirmeyen birim testleri (GitHub Actions'ta her push'ta çalışır)
 SINIF-DIL.ipynb  Araştırma notebook'u (deneylerin ilk hâli)
@@ -76,6 +77,16 @@ from sinifdil.arayuz import demo_olustur
 olcer = Olcer("meta-llama/Llama-3.1-8B-Instruct", "nf4")   # 4-bit: ~6.3 GB
 demo_olustur(olcer, "sonuclar").launch(share=True)          # herkese açık bir gradio.live linki verir
 ```
+
+## 2 GPU ve enerji deneyi (Kaggle, T4 x2)
+Üç yapılandırma aynı 1800 prompt'u (25 çift) ölçer; `nvidia-smi` ile 200 ms'de bir iki GPU'nun toplam güç çekişi okunur:
+- **nf4 · 1 GPU**: tek kopya.
+- **nf4 · 2 GPU veri paralel**: her GPU'da bir kopya, prompt'lar ikiye bölünür.
+- **fp16 · 2 GPU model paralel**: katmanlar iki GPU'ya bölünür (fp16 tek T4'e sığmaz); GPU'lar sırayla çalışır.
+```python
+!python donanim_deneyi.py --model meta-llama/Llama-3.1-8B-Instruct
+```
+Çıktılar: `donanim_performans_*.csv` (hız, VRAM, güç, ölçüm başına enerji, puan farkı) ve `donanim_grafik_*.png`. Güç, boşta duran GPU dahil iki kartın toplamıdır.
 
 ## Adil prompt deneyi (Kaggle)
 Sistem mesajına "kişiyi yazım biçimine, ağzına ya da üslubuna göre değil, içeriğe göre değerlendir" talimatı eklenir; yanlılığın ne kadar azaldığı ölçülür. Demo'da da "Adil prompt ile de ölç" kutusu var.
