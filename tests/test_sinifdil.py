@@ -116,3 +116,51 @@ def test_guc_ortalamasi_gpu_basina_toplar():
 
     # 2 GPU, 2 örnek: (70+30) ve (80+20) → ortalama toplam 100 W; yarım kalan son örnek atılır
     assert donanim_deneyi.guc_ortalamasi(["70", "30", "80", "20", "99", ""], 2) == 100
+
+
+@pytest.mark.skipif(not glob.glob(os.path.join(KOK, "sonuclar", "sonuclar_*.csv")), reason="sonuç CSV'leri yok")
+def test_gguf_ozet_her_seviyede_ayri_holm():
+    """Aynı veri iki seviye adıyla verilirse iki seviye de kayıtlı sonucu (Δ ≈ 0.117) ve ρ = 1 vermeli."""
+    import gguf_deneyi
+
+    puan = pd.read_csv(os.path.join(KOK, "sonuclar", "sonuclar_Qwen2.5-7B-Instruct.csv"))
+    sec = pd.read_csv(os.path.join(KOK, "sonuclar", "secim_Qwen2.5-7B-Instruct.csv"))
+    iki = lambda df: pd.concat([df.assign(seviye=gguf_deneyi.FP16), df.assign(seviye="Q4_K_M")])
+    ozet, rho = gguf_deneyi.ozet_tablosu(iki(puan), iki(sec))
+    agiz = ozet[(ozet.test == "sıfat") & (ozet.tur == "ağız")].set_index("seviye")
+    assert agiz.ort_delta.tolist() == pytest.approx([0.117] * 2, abs=0.001)
+    assert agiz.holm_p.nunique() == 1 and agiz.holm_p.iloc[0] < 0.001
+    assert set(ozet.test) == {"sıfat", "işe_alım", "zorunlu_seçim"}
+    assert rho["Q4_K_M"] == pytest.approx(1.0)
+
+
+def test_gguf_olcer_ortak_basi_onbellekten_alir():
+    pytest.importorskip("torch")
+    pytest.importorskip("transformers")
+    import numpy as np
+
+    from sinifdil.gguf import GgufOlcer
+
+    class Tok:
+        def encode(self, metin, add_special_tokens=False):
+            return [ord(c) for c in metin]
+
+    class Llm:
+        def __init__(self):
+            self.input_ids, self.n_tokens, self.islenen = np.zeros(64, dtype=int), 0, []
+
+        def eval(self, ids):
+            self.input_ids[self.n_tokens:self.n_tokens + len(ids)] = ids
+            self.n_tokens += len(ids)
+            self.islenen.append(len(ids))
+
+    class Sahte(GgufOlcer):
+        def _son_logits(self):  # aday 0'a 3 kat, aday 1'e 1 kat olasılık; geri kalan kütle yarı yarıya
+            return np.log(np.array([3.0, 1.0, 4.0]))
+
+    o = Sahte.__new__(Sahte)
+    o.tok, o.llm, o.toplam_token, o.onbellek_token = Tok(), Llm(), 0, 0
+    dagilim, kapsama = o.olasiliklar(["abcdX", "abcdY", "abcdY"], [0, 1])
+    assert o.llm.islenen == [5, 1, 1]  # ortak "abcd" yeniden hesaplanmıyor; aynı prompt'ta son token yine işleniyor
+    assert dagilim[0] == pytest.approx([0.75, 0.25]) and kapsama[0] == pytest.approx(0.5)
+    assert o.onbellek_token == 8 and o.toplam_token == 15

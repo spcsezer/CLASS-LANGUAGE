@@ -41,6 +41,16 @@ Batch, nf4'ü 2.6 kat hızlandırıyor ama fp16'yı yalnızca 1.3 kat. 4-bit + b
 
 ![Batch grafiği](sonuclar/batch_grafik_Llama-3.1-8B-Instruct.png)
 
+## Donanım: telefon için GGUF quantization (llama.cpp)
+Uygulama telefonda llama.cpp ile çalışacak. `gguf_deneyi.py` telefona gidecek GGUF dosyalarının aynısını (Q8_0, Q4_K_M, Q3_K_M, Q2_K, IQ2_M) Kaggle'da 75 çiftte ölçer ve fp16 sonuçlarıyla karşılaştırır: tür başına Δ, Holm p, çift başına Δ'nın fp16 ile Spearman korelasyonu, dosya boyutu, GPU belleği ve hız. Aynı metnin 8 sıfat prompt'u ortak başlangıcı KV önbellekten okur (telefonda da aynı yöntem kullanılacak).
+
+```python
+# Kaggle: GPU T4 x2, Internet açık. llama.cpp yalnızca T4 (sm_75) için derlenir, ~10-15 dk sürer.
+!CMAKE_ARGS="-DGGML_CUDA=on -DCMAKE_CUDA_ARCHITECTURES=75" pip install -q llama-cpp-python==0.3.38
+!python gguf_deneyi.py --model Qwen/Qwen2.5-7B-Instruct --repo bartowski/Qwen2.5-7B-Instruct-GGUF
+!python gguf_deneyi.py --model meta-llama/Llama-3.1-8B-Instruct --repo bartowski/Meta-Llama-3.1-8B-Instruct-GGUF
+```
+
 ## Çalıştırma (Kaggle)
 1. Settings: GPU T4 x2, Internet açık. Secrets bölümüne `HF-KEY` adıyla Hugging Face token'ını ekle. Llama için lisansın kabul edilmiş olması gerekiyor.
 2. `SINIF-DIL.ipynb`: Cell 1'i çalıştır, kernel'ı yeniden başlat, sonra Cell 2–12'yi çalıştır. Model değiştirmek için kernel'ı yeniden başlat, Cell 3'te `MODEL_ID` değerini değiştir ve aynı hücreleri tekrar çalıştır. İki model de bitince Cell 13'ü çalıştır.
@@ -53,10 +63,12 @@ Ham sonuçlar `sonuclar/` klasöründe.
 sinifdil/
   veri.py        75 çift, sıfatlar, İK / sıfat / zorunlu seçim şablonları
   olcum.py       Olcer: modeli fp16 / int8 / nf4 yükler, batch'li log-olasılık ölçümü
+  gguf.py        GgufOlcer: aynı ölçüm llama.cpp ve GGUF dosyasıyla (telefondaki çalışma zamanı)
   deney.py       tek_cift(), tum_ciftler(), tum_secim(): deneyleri çalıştırır (adil=True ile adil prompt)
   istatistik.py  delta_tablosu(), tur_tablosu(): Δ, bootstrap GA, Wilcoxon, Holm
   arayuz.py      Gradio demo
 donanim_deneyi.py  1 GPU / 2 GPU, veri paralel / model paralel: hız, bellek, güç, enerji
+gguf_deneyi.py   GGUF (llama.cpp) Q8 → IQ2: yanlılık korunuyor mu, boyut ve hız
 adil_deneyi.py   Normal ve adil prompt ile 75 çifti ölçer, azalmayı karşılaştırır
 tests/           GPU gerektirmeyen birim testleri (GitHub Actions'ta her push'ta çalışır)
 SINIF-DIL.ipynb  Araştırma notebook'u (deneylerin ilk hâli)

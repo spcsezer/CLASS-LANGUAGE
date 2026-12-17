@@ -43,3 +43,12 @@ def tur_tablosu(gen, grup=("gorev_tipi", "tur")):
     if ok.any():
         tablo.loc[ok, "holm_p"] = multipletests(tablo.loc[ok, "wilcoxon_p"], method="holm")[1]
     return tablo
+
+
+def secim_tablosu(sec, kol="adil"):
+    """Zorunlu seçim: çift başına d = P(S) - 0.5, `kol` ve tür başına özet + Holm."""
+    sec = sec.copy()
+    sec["kmin"] = sec.groupby([kol, "id", "sablon"]).kapsama.transform("min")
+    sec = sec[sec.kmin >= KAPSAMA_ESIGI]  # iki sıradan biri atılırsa pozisyon dengesi bozulur
+    sec["delta"] = sec.pS - 0.5
+    return tur_tablosu(sec, grup=(kol, "tur")), sec
