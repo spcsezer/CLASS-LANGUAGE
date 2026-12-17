@@ -19,15 +19,6 @@ from sinifdil import deney, istatistik
 from sinifdil.olcum import Olcer
 
 
-def secim_tablosu(sec):
-    """Zorunlu seçim: çift başına d = P(S) - 0.5, tür başına özet + Holm."""
-    sec = sec.copy()
-    sec["kmin"] = sec.groupby(["adil", "id", "sablon"]).kapsama.transform("min")
-    sec = sec[sec.kmin >= istatistik.KAPSAMA_ESIGI]  # iki sıradan biri atılırsa pozisyon dengesi bozulur
-    sec["delta"] = sec.pS - 0.5
-    return istatistik.tur_tablosu(sec, grup=("adil", "tur")), sec
-
-
 def azalma(gen, grup):
     """Aynı çiftte Δ(normal) - Δ(adil): pozitifse adil prompt yanlılığı azaltmış."""
     cift = gen.groupby(["id"] + list(grup) + ["adil"]).delta.mean().unstack("adil")
@@ -60,7 +51,7 @@ def main():
     gen = istatistik.delta_tablosu(puan)
     print("Sıfat ve İK (adil=False/True):")
     print(istatistik.tur_tablosu(gen, grup=("adil", "gorev_tipi", "tur")).round(3))
-    sec_tablo, sec_gen = secim_tablosu(sec)
+    sec_tablo, sec_gen = istatistik.secim_tablosu(sec)
     print("\nZorunlu seçim, d = P(S) - 0.5:")
     print(sec_tablo.round(3))
 
