@@ -113,6 +113,11 @@ demo_olustur(olcer, "sonuclar").launch(share=True)          # herkese açık bir
 ### Sıkıştırma demosu (GGUF, T4 x2)
 Aynı çifti Q8_0, Q4_K_M, Q3_K_M ve Q2_K'de yan yana ölçen "Sıkıştırma" sekmesi ve 75 çiftin GGUF sonuç tablosu. Önce yukarıdaki GGUF kurulum hücresini çalıştır (llama-cpp-python), sonra:
 ```python
+# LD_LIBRARY_PATH yalnızca yeni süreçlere geçer; demo bu kernel'da çalıştığı için CUDA 12 kütüphanelerini elle yükle
+import ctypes
+for lib in ["libcudart.so.12", "libcublasLt.so.12", "libcublas.so.12"]:
+    ctypes.CDLL(glob.glob(f"/usr/local/lib/python3.13/dist-packages/nvidia/**/{lib}", recursive=True)[0], mode=ctypes.RTLD_GLOBAL)
+
 from huggingface_hub import hf_hub_download
 from sinifdil.gguf import GgufOlcer
 from sinifdil.arayuz import demo_olustur
