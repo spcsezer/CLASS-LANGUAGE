@@ -11,8 +11,3 @@ jobs:
       # GPU/model gerektirmeyen testler: torch, transformers ve gradio kurulmuyor
       - run: pip install pandas numpy scipy statsmodels pytest
       - run: python -m pytest -q tests
-      # mobil uygulamanın ölçüm mantığı; şablonların Python ile aynı olduğunu da kontrol eder
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-      - run: node --test mobil/olcum.test.mjs

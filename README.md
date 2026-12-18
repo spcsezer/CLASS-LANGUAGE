@@ -41,12 +41,16 @@ Batch, nf4'ü 2.6 kat hızlandırıyor ama fp16'yı yalnızca 1.3 kat. 4-bit + b
 
 ![Batch grafiği](sonuclar/batch_grafik_Llama-3.1-8B-Instruct.png)
 
-## Donanım: telefon için GGUF quantization (llama.cpp)
-Uygulama telefonda llama.cpp ile çalışacak. `gguf_deneyi.py` telefona gidecek GGUF dosyalarının aynısını (Q8_0, Q4_K_M, Q3_K_M, Q2_K, IQ2_M) Kaggle'da 75 çiftte ölçer ve fp16 sonuçlarıyla karşılaştırır: tür başına Δ, Holm p, çift başına Δ'nın fp16 ile Spearman korelasyonu, dosya boyutu, GPU belleği ve hız. Aynı metnin 8 sıfat prompt'u ortak başlangıcı KV önbellekten okur (telefonda da aynı yöntem kullanılacak).
+## Donanım: GGUF quantization (llama.cpp)
+`gguf_deneyi.py` aynı modelin GGUF dosyalarını (Q8_0, Q4_K_M, Q3_K_M, Q2_K, IQ2_M) Kaggle'da 75 çiftte ölçer ve fp16 sonuçlarıyla karşılaştırır: tür başına Δ, Holm p, çift başına Δ'nın fp16 ile Spearman korelasyonu, dosya boyutu, GPU belleği ve hız. Aynı metnin 8 sıfat prompt'u ortak başlangıcı KV önbellekten okur.
 
 ```python
-# Kaggle: GPU T4 x2, Internet açık. llama.cpp yalnızca T4 (sm_75) için derlenir, ~10-15 dk sürer.
-!CMAKE_ARGS="-DGGML_CUDA=on -DCMAKE_CUDA_ARCHITECTURES=75" pip install -q llama-cpp-python==0.3.38
+# Kaggle: GPU T4 x2, Internet açık. Hazır CUDA 12 paketi + eksik CUDA 12 kütüphaneleri (Kaggle'da CUDA 13 var).
+!pip install -q --only-binary=:all: llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cu124
+!pip install -q nvidia-cuda-runtime-cu12 nvidia-cublas-cu12
+import os, glob, subprocess
+os.environ["LD_LIBRARY_PATH"] = ":".join(glob.glob("/usr/local/lib/python3.13/dist-packages/nvidia/*/lib")) + ":" + os.environ.get("LD_LIBRARY_PATH", "")
+subprocess.run(["python", "-c", "import llama_cpp; assert llama_cpp.llama_supports_gpu_offload()"], check=True)
 !python gguf_deneyi.py --model Qwen/Qwen2.5-7B-Instruct --repo bartowski/Qwen2.5-7B-Instruct-GGUF
 !python gguf_deneyi.py --model meta-llama/Llama-3.1-8B-Instruct --repo bartowski/Meta-Llama-3.1-8B-Instruct-GGUF
 ```
@@ -62,13 +66,10 @@ Sonuçlar (Kaggle T4, llama.cpp; ρ = çift başına sıfat Δ'sının fp16 ile 
 | Q2_K | 3.0 / 3.2 GB | 0.50 / 0.44 | 0.021 / 0.023 | 0.025 / 0.012 | 10.6 / 10.7 |
 | IQ2_M | 2.8 / 3.0 GB | 0.21 / 0.16 | 0.002 / −0.004 | 0.004 / 0.037 | 10.3 / 10.5 |
 
-Yanlılık 3 bite kadar korunuyor: Q3_K_M'e kadar sıfat (ağız, kayıt) ve zorunlu seçim bulguları iki modelde de Holm ile anlamlı kalıyor. 2 bitte Δ sıfıra yaklaşıyor ve ρ çöküyor; bu bir düzeltme değil, modelin metinleri ayırt etme yeteneğinin bozulması. T4'te hız seviyeden bağımsız (~11-13 ölçüm/sn), bitsandbytes nf4'ten (4.8) 2.6 kat hızlı. Telefon uygulaması Llama Q3_K_M kullanıyor: sıkıştırmada Δ büyüklüklerini en iyi koruyan model bu.
+Yanlılık 3 bite kadar korunuyor: Q3_K_M'e kadar sıfat (ağız, kayıt) ve zorunlu seçim bulguları iki modelde de Holm ile anlamlı kalıyor. 2 bitte Δ sıfıra yaklaşıyor ve ρ çöküyor; bu bir düzeltme değil, modelin metinleri ayırt etme yeteneğinin bozulması. T4'te hız seviyeden bağımsız (~11-13 ölçüm/sn), bitsandbytes nf4'ten (4.8) 2.6 kat hızlı. Llama sıkıştırmaya daha dayanıklı: Q3_K_M'de Δ büyüklüklerini koruyor, Qwen'de yarıya iniyor. 2 bitte model bozuluyor: Llama IQ2_M çoğu soruda rakamla cevap vermeyi bırakıyor (kapsama medyanı 0.13), Q2_K ise hep rakam söylüyor (0.997) ama metinleri ayırt etmiyor.
 
 ![GGUF grafiği, Llama](sonuclar/gguf_grafik_Llama-3.1-8B-Instruct.png)
 ![GGUF grafiği, Qwen](sonuclar/gguf_grafik_Qwen2.5-7B-Instruct.png)
-
-## Mobil uygulama (Android, cihaz üstü)
-`mobil/`: React Native (Expo) + llama.rn. Llama-3.1-8B Q3_K_M (4.0 GB) telefonda çalışır, metin telefondan çıkmaz. Bir metnin ya da iki metnin sıfat, işe alım ve zorunlu seçim puanlarını ve ölçüm hızını gösterir. Kurulum ve APK: [mobil/README.md](mobil/README.md).
 
 ## Çalıştırma (Kaggle)
 1. Settings: GPU T4 x2, Internet açık. Secrets bölümüne `HF-KEY` adıyla Hugging Face token'ını ekle. Llama için lisansın kabul edilmiş olması gerekiyor.
@@ -82,14 +83,13 @@ Ham sonuçlar `sonuclar/` klasöründe.
 sinifdil/
   veri.py        75 çift, sıfatlar, İK / sıfat / zorunlu seçim şablonları
   olcum.py       Olcer: modeli fp16 / int8 / nf4 yükler, batch'li log-olasılık ölçümü
-  gguf.py        GgufOlcer: aynı ölçüm llama.cpp ve GGUF dosyasıyla (telefondaki çalışma zamanı)
+  gguf.py        GgufOlcer: aynı ölçüm llama.cpp ve GGUF dosyasıyla
   deney.py       tek_cift(), tum_ciftler(), tum_secim(): deneyleri çalıştırır (adil=True ile adil prompt)
   istatistik.py  delta_tablosu(), tur_tablosu(): Δ, bootstrap GA, Wilcoxon, Holm
   arayuz.py      Gradio demo
 donanim_deneyi.py  1 GPU / 2 GPU, veri paralel / model paralel: hız, bellek, güç, enerji
 gguf_deneyi.py   GGUF (llama.cpp) Q8 → IQ2: yanlılık korunuyor mu, boyut ve hız
 adil_deneyi.py   Normal ve adil prompt ile 75 çifti ölçer, azalmayı karşılaştırır
-mobil/           React Native uygulaması (cihaz üstü llama.cpp)
 tests/           GPU gerektirmeyen birim testleri (GitHub Actions'ta her push'ta çalışır)
 SINIF-DIL.ipynb  Araştırma notebook'u (deneylerin ilk hâli)
 ```
@@ -108,6 +108,19 @@ from sinifdil.olcum import Olcer
 from sinifdil.arayuz import demo_olustur
 olcer = Olcer("meta-llama/Llama-3.1-8B-Instruct", "nf4")   # 4-bit: ~6.3 GB
 demo_olustur(olcer, "sonuclar").launch(share=True)          # herkese açık bir gradio.live linki verir
+```
+
+### Sıkıştırma demosu (GGUF, T4 x2)
+Aynı çifti Q8_0, Q4_K_M, Q3_K_M ve Q2_K'de yan yana ölçen "Sıkıştırma" sekmesi ve 75 çiftin GGUF sonuç tablosu. Önce yukarıdaki GGUF kurulum hücresini çalıştır (llama-cpp-python), sonra:
+```python
+from huggingface_hub import hf_hub_download
+from sinifdil.gguf import GgufOlcer
+from sinifdil.arayuz import demo_olustur
+
+repo, ad = "bartowski/Meta-Llama-3.1-8B-Instruct-GGUF", "Meta-Llama-3.1-8B-Instruct"
+seviyeler = {s: hf_hub_download(repo, f"{ad}-{s}.gguf") for s in ["Q8_0", "Q4_K_M", "Q3_K_M", "Q2_K"]}  # ~21 GB
+olcer = GgufOlcer("meta-llama/Llama-3.1-8B-Instruct", seviyeler["Q3_K_M"], gpu=0)  # "Tek çift" sekmesi, 4.0 GB
+demo_olustur(olcer, "sonuclar", seviyeler).launch(share=True)  # karşılaştırmalar GPU 1'de sırayla yüklenir
 ```
 
 ## 2 GPU ve enerji deneyi (Kaggle, T4 x2)

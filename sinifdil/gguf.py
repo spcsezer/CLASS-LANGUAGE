@@ -13,17 +13,17 @@ from .olcum import RAKAMLAR, Olcer
 
 
 class GgufOlcer(Olcer):
-    def __init__(self, model_id, gguf_yolu, n_ctx=1024):
+    def __init__(self, model_id, gguf_yolu, n_ctx=1024, gpu=0):
         """model_id: sohbet şablonu ve tokenizer için HF modeli. gguf_yolu: quantize edilmiş dosya.
 
-        Model tek GPU'ya (GPU 0) yüklenir; bellek ölçümü telefondaki gibi tek bir cihaz için olsun.
+        Model tek bir GPU'ya (varsayılan GPU 0) yüklenir; bellek ölçümü telefondaki gibi tek bir cihaz için olsun.
         """
         import llama_cpp
 
         self.model_id, self.hassasiyet, self.batch = model_id, os.path.basename(gguf_yolu), 1
         self.tok = AutoTokenizer.from_pretrained(model_id)
         self.llm = llama_cpp.Llama(gguf_yolu, n_gpu_layers=-1, split_mode=llama_cpp.LLAMA_SPLIT_MODE_NONE,
-                                   main_gpu=0, n_ctx=n_ctx, verbose=False)
+                                   main_gpu=gpu, n_ctx=n_ctx, verbose=False)
         self.rakam_ids = self.token_ids(RAKAMLAR)
         self.ab_ids = self.token_ids(["A", "B"])
         self.toplam_token = self.onbellek_token = 0
