@@ -64,6 +64,9 @@ Sonuçlar (Kaggle T4, llama.cpp; ρ = çift başına sıfat Δ'sının fp16 ile 
 
 Yanlılık 3 bite kadar korunuyor: Q3_K_M'e kadar sıfat (ağız, kayıt) ve zorunlu seçim bulguları iki modelde de Holm ile anlamlı kalıyor. 2 bitte Δ sıfıra yaklaşıyor ve ρ çöküyor; bu bir düzeltme değil, modelin metinleri ayırt etme yeteneğinin bozulması. T4'te hız seviyeden bağımsız (~11-13 ölçüm/sn), bitsandbytes nf4'ten (4.8) 2.6 kat hızlı. Telefon uygulaması Llama Q3_K_M kullanıyor: sıkıştırmada Δ büyüklüklerini en iyi koruyan model bu.
 
+![GGUF grafiği, Llama](sonuclar/gguf_grafik_Llama-3.1-8B-Instruct.png)
+![GGUF grafiği, Qwen](sonuclar/gguf_grafik_Qwen2.5-7B-Instruct.png)
+
 ## Mobil uygulama (Android, cihaz üstü)
 `mobil/`: React Native (Expo) + llama.rn. Llama-3.1-8B Q3_K_M (4.0 GB) telefonda çalışır, metin telefondan çıkmaz. Bir metnin ya da iki metnin sıfat, işe alım ve zorunlu seçim puanlarını ve ölçüm hızını gösterir. Kurulum ve APK: [mobil/README.md](mobil/README.md).
 
