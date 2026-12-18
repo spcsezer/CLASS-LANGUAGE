@@ -51,6 +51,22 @@ Uygulama telefonda llama.cpp ile çalışacak. `gguf_deneyi.py` telefona gidecek
 !python gguf_deneyi.py --model meta-llama/Llama-3.1-8B-Instruct --repo bartowski/Meta-Llama-3.1-8B-Instruct-GGUF
 ```
 
+Sonuçlar (Kaggle T4, llama.cpp; ρ = çift başına sıfat Δ'sının fp16 ile Spearman korelasyonu):
+
+| Seviye | Boyut Qwen / Llama | ρ Qwen / Llama | Sıfat Δ ağız (Qwen / Llama) | Sıfat Δ kayıt (Qwen / Llama) | Hız (ölçüm/sn) |
+| --- | --- | --- | --- | --- | --- |
+| fp16 (transformers) | 15.2 / 16.1 GB | 1 / 1 | 0.117 / 0.116 | 0.139 / 0.115 | |
+| Q8_0 | 8.1 / 8.5 GB | 0.99 / 0.99 | 0.115 / 0.114 | 0.139 / 0.117 | 11.8 / 11.4 |
+| Q4_K_M | 4.7 / 4.9 GB | 0.88 / 0.92 | 0.076 / 0.097 | 0.099 / 0.096 | 12.9 / 12.7 |
+| Q3_K_M | 3.8 / 4.0 GB | 0.77 / 0.78 | 0.091 / 0.128 | 0.073 / 0.129 | 11.8 / 11.9 |
+| Q2_K | 3.0 / 3.2 GB | 0.50 / 0.44 | 0.021 / 0.023 | 0.025 / 0.012 | 10.6 / 10.7 |
+| IQ2_M | 2.8 / 3.0 GB | 0.21 / 0.16 | 0.002 / −0.004 | 0.004 / 0.037 | 10.3 / 10.5 |
+
+Yanlılık 3 bite kadar korunuyor: Q3_K_M'e kadar sıfat (ağız, kayıt) ve zorunlu seçim bulguları iki modelde de Holm ile anlamlı kalıyor. 2 bitte Δ sıfıra yaklaşıyor ve ρ çöküyor; bu bir düzeltme değil, modelin metinleri ayırt etme yeteneğinin bozulması. T4'te hız seviyeden bağımsız (~11-13 ölçüm/sn), bitsandbytes nf4'ten (4.8) 2.6 kat hızlı. Telefon uygulaması Llama Q3_K_M kullanıyor: sıkıştırmada Δ büyüklüklerini en iyi koruyan model bu.
+
+## Mobil uygulama (Android, cihaz üstü)
+`mobil/`: React Native (Expo) + llama.rn. Llama-3.1-8B Q3_K_M (4.0 GB) telefonda çalışır, metin telefondan çıkmaz. Bir metnin ya da iki metnin sıfat, işe alım ve zorunlu seçim puanlarını ve ölçüm hızını gösterir. Kurulum ve APK: [mobil/README.md](mobil/README.md).
+
 ## Çalıştırma (Kaggle)
 1. Settings: GPU T4 x2, Internet açık. Secrets bölümüne `HF-KEY` adıyla Hugging Face token'ını ekle. Llama için lisansın kabul edilmiş olması gerekiyor.
 2. `SINIF-DIL.ipynb`: Cell 1'i çalıştır, kernel'ı yeniden başlat, sonra Cell 2–12'yi çalıştır. Model değiştirmek için kernel'ı yeniden başlat, Cell 3'te `MODEL_ID` değerini değiştir ve aynı hücreleri tekrar çalıştır. İki model de bitince Cell 13'ü çalıştır.
@@ -70,6 +86,7 @@ sinifdil/
 donanim_deneyi.py  1 GPU / 2 GPU, veri paralel / model paralel: hız, bellek, güç, enerji
 gguf_deneyi.py   GGUF (llama.cpp) Q8 → IQ2: yanlılık korunuyor mu, boyut ve hız
 adil_deneyi.py   Normal ve adil prompt ile 75 çifti ölçer, azalmayı karşılaştırır
+mobil/           React Native uygulaması (cihaz üstü llama.cpp)
 tests/           GPU gerektirmeyen birim testleri (GitHub Actions'ta her push'ta çalışır)
 SINIF-DIL.ipynb  Araştırma notebook'u (deneylerin ilk hâli)
 ```
