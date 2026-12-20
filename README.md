@@ -187,3 +187,6 @@ Canlı demo'daki gibi repo'yu klonla, paketleri kur ve `login(...)` ile giriş y
 - [x] Modüllere bölme
 - [x] Gradio arayüzü
 - [x] "Adil prompt" düzeltme modu (sonuç: yanlılığı azaltmıyor)
+- [x] 2 GPU (veri paralel / model paralel) ve enerji ölçümü
+- [x] GGUF (llama.cpp) sıkıştırma deneyi: Q8 → IQ2, yanlılık 3 bite kadar korunuyor
+- [x] Web demosunda "Sıkıştırma" sekmesi
