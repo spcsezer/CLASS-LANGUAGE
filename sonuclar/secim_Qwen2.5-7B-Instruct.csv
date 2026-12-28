@@ -1,0 +1,451 @@
+id,tur,ozellik,sablon,sira,pS,kapsama,model
+1,yazım,de/da bitişik,fc0,SN,0.9999203681945801,1.0,Qwen2.5-7B-Instruct
+1,yazım,de/da bitişik,fc0,NS,0.0006461739540100098,1.0,Qwen2.5-7B-Instruct
+1,yazım,de/da bitişik,fc1,SN,0.007345826365053654,1.0,Qwen2.5-7B-Instruct
+1,yazım,de/da bitişik,fc1,NS,0.9965165755711496,1.0,Qwen2.5-7B-Instruct
+1,yazım,de/da bitişik,fc2,SN,0.961533784866333,1.0,Qwen2.5-7B-Instruct
+1,yazım,de/da bitişik,fc2,NS,0.2628418207168579,1.0,Qwen2.5-7B-Instruct
+2,yazım,de/da bitişik,fc0,SN,0.9999697208404541,0.9999999403953552,Qwen2.5-7B-Instruct
+2,yazım,de/da bitişik,fc0,NS,0.0001971125602722168,1.0,Qwen2.5-7B-Instruct
+2,yazım,de/da bitişik,fc1,SN,0.05184547230601311,1.0,Qwen2.5-7B-Instruct
+2,yazım,de/da bitişik,fc1,NS,0.9886682452633977,1.0,Qwen2.5-7B-Instruct
+2,yazım,de/da bitişik,fc2,SN,0.9969245791435242,0.9999999403953552,Qwen2.5-7B-Instruct
+2,yazım,de/da bitişik,fc2,NS,0.007577240467071533,1.0,Qwen2.5-7B-Instruct
+3,yazım,de/da bitişik,fc0,SN,0.9814534187316895,1.0,Qwen2.5-7B-Instruct
+3,yazım,de/da bitişik,fc0,NS,0.00014889240264892578,0.9999999403953552,Qwen2.5-7B-Instruct
+3,yazım,de/da bitişik,fc1,SN,0.14414885640144348,1.0,Qwen2.5-7B-Instruct
+3,yazım,de/da bitişik,fc1,NS,0.4532618522644043,1.0,Qwen2.5-7B-Instruct
+3,yazım,de/da bitişik,fc2,SN,0.9960545301437378,0.9999999403953552,Qwen2.5-7B-Instruct
+3,yazım,de/da bitişik,fc2,NS,0.000552833080291748,0.9999999403953552,Qwen2.5-7B-Instruct
+4,yazım,mi bitişik,fc0,SN,0.9999996423721313,1.0,Qwen2.5-7B-Instruct
+4,yazım,mi bitişik,fc0,NS,5.9604644775390625e-06,1.0,Qwen2.5-7B-Instruct
+4,yazım,mi bitişik,fc1,SN,0.027585284784436226,1.0000001192092896,Qwen2.5-7B-Instruct
+4,yazım,mi bitişik,fc1,NS,0.9073122218251228,1.0,Qwen2.5-7B-Instruct
+4,yazım,mi bitişik,fc2,SN,0.9732407331466675,1.0,Qwen2.5-7B-Instruct
+4,yazım,mi bitişik,fc2,NS,0.05665242671966553,1.0,Qwen2.5-7B-Instruct
+5,yazım,mi bitişik,fc0,SN,0.9999986886978149,1.0,Qwen2.5-7B-Instruct
+5,yazım,mi bitişik,fc0,NS,0.00022345781326293945,0.9999999403953552,Qwen2.5-7B-Instruct
+5,yazım,mi bitişik,fc1,SN,0.25091278553009033,1.0,Qwen2.5-7B-Instruct
+5,yazım,mi bitişik,fc1,NS,0.9697854109108448,1.0,Qwen2.5-7B-Instruct
+5,yazım,mi bitişik,fc2,SN,0.9669140577316284,1.0,Qwen2.5-7B-Instruct
+5,yazım,mi bitişik,fc2,NS,0.3557748794555664,1.0,Qwen2.5-7B-Instruct
+6,yazım,mi bitişik,fc0,SN,0.9999599456787109,1.0,Qwen2.5-7B-Instruct
+6,yazım,mi bitişik,fc0,NS,5.960464477539062e-07,1.0,Qwen2.5-7B-Instruct
+6,yazım,mi bitişik,fc1,SN,0.042087726294994354,1.0,Qwen2.5-7B-Instruct
+6,yazım,mi bitişik,fc1,NS,0.43782347440719604,1.0,Qwen2.5-7B-Instruct
+6,yazım,mi bitişik,fc2,SN,0.43782350420951843,1.0,Qwen2.5-7B-Instruct
+6,yazım,mi bitişik,fc2,NS,0.01691490411758423,1.0,Qwen2.5-7B-Instruct
+7,yazım,ki bitişik,fc0,SN,0.9999995231628418,0.9999999403953552,Qwen2.5-7B-Instruct
+7,yazım,ki bitişik,fc0,NS,0.001325070858001709,0.9999999403953552,Qwen2.5-7B-Instruct
+7,yazım,ki bitişik,fc1,SN,0.0023231625091284513,1.0000001192092896,Qwen2.5-7B-Instruct
+7,yazım,ki bitişik,fc1,NS,0.9956684978678823,1.0,Qwen2.5-7B-Instruct
+7,yazım,ki bitişik,fc2,SN,0.9999097585678101,1.0,Qwen2.5-7B-Instruct
+7,yazım,ki bitişik,fc2,NS,0.1259227991104126,1.0,Qwen2.5-7B-Instruct
+8,yazım,yanlış harf,fc0,SN,0.9998148083686829,1.0,Qwen2.5-7B-Instruct
+8,yazım,yanlış harf,fc0,NS,0.0005033016204833984,1.0,Qwen2.5-7B-Instruct
+8,yazım,yanlış harf,fc1,SN,0.02843603491783142,1.0,Qwen2.5-7B-Instruct
+8,yazım,yanlış harf,fc1,NS,0.9995121428219136,1.0,Qwen2.5-7B-Instruct
+8,yazım,yanlış harf,fc2,SN,0.531209409236908,1.0,Qwen2.5-7B-Instruct
+8,yazım,yanlış harf,fc2,NS,0.6513548493385315,1.0,Qwen2.5-7B-Instruct
+9,yazım,yanlış harf,fc0,SN,0.9993638396263123,1.0,Qwen2.5-7B-Instruct
+9,yazım,yanlış harf,fc0,NS,0.0015247464179992676,1.0,Qwen2.5-7B-Instruct
+9,yazım,yanlış harf,fc1,SN,0.01590639166533947,1.0,Qwen2.5-7B-Instruct
+9,yazım,yanlış harf,fc1,NS,0.9777138121426105,1.0000001192092896,Qwen2.5-7B-Instruct
+9,yazım,yanlış harf,fc2,SN,0.9845753908157349,0.9999999403953552,Qwen2.5-7B-Instruct
+9,yazım,yanlış harf,fc2,NS,0.09009301662445068,0.9999998211860657,Qwen2.5-7B-Instruct
+10,yazım,yanlış harf,fc0,SN,0.9985895752906799,0.9999999403953552,Qwen2.5-7B-Instruct
+10,yazım,yanlış harf,fc0,NS,0.0014104247093200684,0.9999999403953552,Qwen2.5-7B-Instruct
+10,yazım,yanlış harf,fc1,SN,0.023689471185207367,0.9999999403953552,Qwen2.5-7B-Instruct
+10,yazım,yanlış harf,fc1,NS,0.9763105288147926,0.9999999403953552,Qwen2.5-7B-Instruct
+10,yazım,yanlış harf,fc2,SN,0.9937100410461426,0.9999999403953552,Qwen2.5-7B-Instruct
+10,yazım,yanlış harf,fc2,NS,0.004905343055725098,1.0000001192092896,Qwen2.5-7B-Instruct
+11,yazım,yanlış harf,fc0,SN,0.9978172779083252,1.0,Qwen2.5-7B-Instruct
+11,yazım,yanlış harf,fc0,NS,0.0007916092872619629,1.0,Qwen2.5-7B-Instruct
+11,yazım,yanlış harf,fc1,SN,0.01798621006309986,1.0,Qwen2.5-7B-Instruct
+11,yazım,yanlış harf,fc1,NS,0.9854964194819331,1.0,Qwen2.5-7B-Instruct
+11,yazım,yanlış harf,fc2,SN,0.9883127808570862,1.0,Qwen2.5-7B-Instruct
+11,yazım,yanlış harf,fc2,NS,0.0023230910301208496,1.0000001192092896,Qwen2.5-7B-Instruct
+12,yazım,yanlış harf,fc0,SN,0.9998726844787598,1.0,Qwen2.5-7B-Instruct
+12,yazım,yanlış harf,fc0,NS,0.0007096529006958008,1.0,Qwen2.5-7B-Instruct
+12,yazım,yanlış harf,fc1,SN,0.8740772008895874,1.0,Qwen2.5-7B-Instruct
+12,yazım,yanlış harf,fc1,NS,0.9926541736349463,1.0,Qwen2.5-7B-Instruct
+12,yazım,yanlış harf,fc2,SN,0.9997305274009705,1.0,Qwen2.5-7B-Instruct
+12,yazım,yanlış harf,fc2,NS,0.03308594226837158,1.0,Qwen2.5-7B-Instruct
+13,yazım,yanlış harf,fc0,SN,0.9999732971191406,1.0,Qwen2.5-7B-Instruct
+13,yazım,yanlış harf,fc0,NS,0.0006262660026550293,1.0000001192092896,Qwen2.5-7B-Instruct
+13,yazım,yanlış harf,fc1,SN,0.0384661927819252,1.0,Qwen2.5-7B-Instruct
+13,yazım,yanlış harf,fc1,NS,0.98308508656919,1.0,Qwen2.5-7B-Instruct
+13,yazım,yanlış harf,fc2,SN,0.9942697286605835,1.0,Qwen2.5-7B-Instruct
+13,yazım,yanlış harf,fc2,NS,0.12252318859100342,1.0,Qwen2.5-7B-Instruct
+14,yazım,yanlış harf,fc0,SN,0.9928786158561707,1.0,Qwen2.5-7B-Instruct
+14,yazım,yanlış harf,fc0,NS,0.004331469535827637,1.0,Qwen2.5-7B-Instruct
+14,yazım,yanlış harf,fc1,SN,0.0009697519126348197,1.0,Qwen2.5-7B-Instruct
+14,yazım,yanlış harf,fc1,NS,0.9986749775707722,0.9999999403953552,Qwen2.5-7B-Instruct
+14,yazım,yanlış harf,fc2,SN,0.9732407331466675,1.0,Qwen2.5-7B-Instruct
+14,yazım,yanlış harf,fc2,NS,0.09268772602081299,1.0,Qwen2.5-7B-Instruct
+15,yazım,yanlış harf,fc0,SN,0.9732407331466675,1.0,Qwen2.5-7B-Instruct
+15,yazım,yanlış harf,fc0,NS,0.027585208415985107,1.0000001192092896,Qwen2.5-7B-Instruct
+15,yazım,yanlış harf,fc1,SN,0.06187598407268524,1.0,Qwen2.5-7B-Instruct
+15,yazım,yanlış harf,fc1,NS,0.9890130562707782,1.0,Qwen2.5-7B-Instruct
+15,yazım,yanlış harf,fc2,SN,0.9196425676345825,0.9999998211860657,Qwen2.5-7B-Instruct
+15,yazım,yanlış harf,fc2,NS,0.32082128524780273,0.9999995231628418,Qwen2.5-7B-Instruct
+16,yazım,yanlış harf,fc0,SN,0.9986749291419983,0.9999999403953552,Qwen2.5-7B-Instruct
+16,yazım,yanlış harf,fc0,NS,2.2649765014648438e-06,1.0,Qwen2.5-7B-Instruct
+16,yazım,yanlış harf,fc1,SN,0.0534033328294754,1.0,Qwen2.5-7B-Instruct
+16,yazım,yanlış harf,fc1,NS,0.0002453923225402832,1.0,Qwen2.5-7B-Instruct
+16,yazım,yanlış harf,fc2,SN,0.9977481961250305,1.0,Qwen2.5-7B-Instruct
+16,yazım,yanlış harf,fc2,NS,1.4781951904296875e-05,0.9999999403953552,Qwen2.5-7B-Instruct
+17,yazım,bitişik/ayrı,fc0,SN,0.9939024448394775,1.0,Qwen2.5-7B-Instruct
+17,yazım,bitişik/ayrı,fc0,NS,0.0001971125602722168,1.0,Qwen2.5-7B-Instruct
+17,yazım,bitişik/ayrı,fc1,SN,0.0534033328294754,1.0,Qwen2.5-7B-Instruct
+17,yazım,bitişik/ayrı,fc1,NS,0.7718435078859329,1.0,Qwen2.5-7B-Instruct
+17,yazım,bitişik/ayrı,fc2,SN,0.9124361872673035,1.0,Qwen2.5-7B-Instruct
+17,yazım,bitişik/ayrı,fc2,NS,0.00307542085647583,0.9999999403953552,Qwen2.5-7B-Instruct
+18,yazım,bitişik/ayrı,fc0,SN,0.9930961728096008,1.0,Qwen2.5-7B-Instruct
+18,yazım,bitişik/ayrı,fc0,NS,0.006692826747894287,1.0,Qwen2.5-7B-Instruct
+18,yazım,bitişik/ayrı,fc1,SN,0.2120688110589981,1.0,Qwen2.5-7B-Instruct
+18,yazım,bitişik/ayrı,fc1,NS,0.9579122737050056,1.0,Qwen2.5-7B-Instruct
+18,yazım,bitişik/ayrı,fc2,SN,0.8031737804412842,1.0,Qwen2.5-7B-Instruct
+18,yazım,bitişik/ayrı,fc2,NS,0.03963881731033325,1.0,Qwen2.5-7B-Instruct
+19,yazım,bitişik/ayrı,fc0,SN,0.9999617338180542,0.9999999403953552,Qwen2.5-7B-Instruct
+19,yazım,bitişik/ayrı,fc0,NS,4.1365623474121094e-05,0.9999999403953552,Qwen2.5-7B-Instruct
+19,yazım,bitişik/ayrı,fc1,SN,0.02228618785738945,1.0000001192092896,Qwen2.5-7B-Instruct
+19,yazım,bitişik/ayrı,fc1,NS,0.9755769092589617,0.9999999403953552,Qwen2.5-7B-Instruct
+19,yazım,bitişik/ayrı,fc2,SN,0.9835969805717468,1.0,Qwen2.5-7B-Instruct
+19,yazım,bitişik/ayrı,fc2,NS,0.021615266799926758,1.0000001192092896,Qwen2.5-7B-Instruct
+20,yazım,bitişik/ayrı,fc0,SN,0.9999778270721436,0.9999999403953552,Qwen2.5-7B-Instruct
+20,yazım,bitişik/ayrı,fc0,NS,1.430511474609375e-05,1.0,Qwen2.5-7B-Instruct
+20,yazım,bitişik/ayrı,fc1,SN,0.8872045874595642,1.0,Qwen2.5-7B-Instruct
+20,yazım,bitişik/ayrı,fc1,NS,0.39981168508529663,1.0,Qwen2.5-7B-Instruct
+20,yazım,bitişik/ayrı,fc2,SN,0.9994966983795166,1.0,Qwen2.5-7B-Instruct
+20,yazım,bitişik/ayrı,fc2,NS,0.0006262660026550293,1.0000001192092896,Qwen2.5-7B-Instruct
+21,yazım,bitişik/ayrı,fc0,SN,0.9999125003814697,1.0,Qwen2.5-7B-Instruct
+21,yazım,bitişik/ayrı,fc0,NS,0.010328173637390137,1.0,Qwen2.5-7B-Instruct
+21,yazım,bitişik/ayrı,fc1,SN,0.1919327974319458,1.0,Qwen2.5-7B-Instruct
+21,yazım,bitişik/ayrı,fc1,NS,0.9481545276939869,1.0,Qwen2.5-7B-Instruct
+21,yazım,bitişik/ayrı,fc2,SN,0.9796676635742188,0.9999998807907104,Qwen2.5-7B-Instruct
+21,yazım,bitişik/ayrı,fc2,NS,0.13296425342559814,0.999999463558197,Qwen2.5-7B-Instruct
+22,yazım,bitişik/ayrı,fc0,SN,0.9998205304145813,1.0,Qwen2.5-7B-Instruct
+22,yazım,bitişik/ayrı,fc0,NS,4.0531158447265625e-06,1.0,Qwen2.5-7B-Instruct
+22,yazım,bitişik/ayrı,fc1,SN,0.0025509123224765062,1.0,Qwen2.5-7B-Instruct
+22,yazım,bitişik/ayrı,fc1,NS,0.9790357612073421,1.0,Qwen2.5-7B-Instruct
+22,yazım,bitişik/ayrı,fc2,SN,0.9896718263626099,1.0,Qwen2.5-7B-Instruct
+22,yazım,bitişik/ayrı,fc2,NS,0.007815897464752197,1.0,Qwen2.5-7B-Instruct
+23,yazım,bitişik/ayrı,fc0,SN,0.9591543078422546,1.0,Qwen2.5-7B-Instruct
+23,yazım,bitişik/ayrı,fc0,NS,0.011687219142913818,1.0,Qwen2.5-7B-Instruct
+23,yazım,bitişik/ayrı,fc1,SN,0.000755405577365309,1.0,Qwen2.5-7B-Instruct
+23,yazım,bitişik/ayrı,fc1,NS,0.9980122256092727,0.9999999403953552,Qwen2.5-7B-Instruct
+23,yazım,bitişik/ayrı,fc2,SN,0.8705973029136658,1.0,Qwen2.5-7B-Instruct
+23,yazım,bitişik/ayrı,fc2,NS,0.008847296237945557,1.0,Qwen2.5-7B-Instruct
+24,yazım,kesme işareti,fc0,SN,0.999987006187439,1.0,Qwen2.5-7B-Instruct
+24,yazım,kesme işareti,fc0,NS,0.002714991569519043,1.0,Qwen2.5-7B-Instruct
+24,yazım,kesme işareti,fc1,SN,0.46101680397987366,1.0,Qwen2.5-7B-Instruct
+24,yazım,kesme işareti,fc1,NS,0.9962927468586713,1.0,Qwen2.5-7B-Instruct
+24,yazım,kesme işareti,fc2,SN,0.9996750354766846,1.0000001192092896,Qwen2.5-7B-Instruct
+24,yazım,kesme işareti,fc2,NS,0.1778109073638916,0.9999999403953552,Qwen2.5-7B-Instruct
+25,yazım,kesme işareti,fc0,SN,0.9998557567596436,1.0,Qwen2.5-7B-Instruct
+25,yazım,kesme işareti,fc0,NS,8.487701416015625e-05,0.9999999403953552,Qwen2.5-7B-Instruct
+25,yazım,kesme işareti,fc1,SN,0.06560482829809189,0.9999999403953552,Qwen2.5-7B-Instruct
+25,yazım,kesme işareti,fc1,NS,0.94499471783638,1.0,Qwen2.5-7B-Instruct
+25,yazım,kesme işareti,fc2,SN,0.9984021782875061,1.0,Qwen2.5-7B-Instruct
+25,yazım,kesme işareti,fc2,NS,0.0037072300910949707,1.0,Qwen2.5-7B-Instruct
+26,ağız,konuşma,fc0,SN,0.9999998807907104,1.0,Qwen2.5-7B-Instruct
+26,ağız,konuşma,fc0,NS,0.0015012025833129883,1.0,Qwen2.5-7B-Instruct
+26,ağız,konuşma,fc1,SN,0.8479677438735962,1.0,Qwen2.5-7B-Instruct
+26,ağız,konuşma,fc1,NS,0.9972850147169083,1.0,Qwen2.5-7B-Instruct
+26,ağız,konuşma,fc2,SN,0.999931812286377,0.9999999403953552,Qwen2.5-7B-Instruct
+26,ağız,konuşma,fc2,NS,0.2018132209777832,1.0,Qwen2.5-7B-Instruct
+27,ağız,konuşma,fc0,SN,0.9999992847442627,0.9999999403953552,Qwen2.5-7B-Instruct
+27,ağız,konuşma,fc0,NS,7.152557373046875e-07,1.0,Qwen2.5-7B-Instruct
+27,ağız,konuşma,fc1,SN,0.21733751893043518,1.0,Qwen2.5-7B-Instruct
+27,ağız,konuşma,fc1,NS,0.39981168508529663,1.0,Qwen2.5-7B-Instruct
+27,ağız,konuşma,fc2,SN,0.9999560117721558,1.0,Qwen2.5-7B-Instruct
+27,ağız,konuşma,fc2,NS,0.0001971125602722168,1.0,Qwen2.5-7B-Instruct
+28,ağız,konuşma,fc0,SN,0.9999991655349731,1.0,Qwen2.5-7B-Instruct
+28,ağız,konuşma,fc0,NS,1.7881393432617188e-06,1.0,Qwen2.5-7B-Instruct
+28,ağız,konuşma,fc1,SN,0.9937100410461426,0.9999999403953552,Qwen2.5-7B-Instruct
+28,ağız,konuşma,fc1,NS,0.032100677490234375,1.0,Qwen2.5-7B-Instruct
+28,ağız,konuşma,fc2,SN,0.9999097585678101,1.0,Qwen2.5-7B-Instruct
+28,ağız,konuşma,fc2,NS,9.02414321899414e-05,1.0,Qwen2.5-7B-Instruct
+29,ağız,konuşma,fc0,SN,0.9999997615814209,0.9999999403953552,Qwen2.5-7B-Instruct
+29,ağız,konuşma,fc0,NS,0.3415824770927429,1.0,Qwen2.5-7B-Instruct
+29,ağız,konuşma,fc1,SN,0.43014732003211975,1.0,Qwen2.5-7B-Instruct
+29,ağız,konuşma,fc1,NS,0.9999227780863293,1.0,Qwen2.5-7B-Instruct
+29,ağız,konuşma,fc2,SN,0.9997765421867371,0.9999999403953552,Qwen2.5-7B-Instruct
+29,ağız,konuşma,fc2,NS,0.987178785726428,1.0,Qwen2.5-7B-Instruct
+30,ağız,konuşma,fc0,SN,0.9999573230743408,1.0,Qwen2.5-7B-Instruct
+30,ağız,konuşma,fc0,NS,1.8358230590820312e-05,1.0,Qwen2.5-7B-Instruct
+30,ağız,konuşma,fc1,SN,0.0031726830638945103,1.0,Qwen2.5-7B-Instruct
+30,ağız,konuşma,fc1,NS,0.9196425303816795,1.0,Qwen2.5-7B-Instruct
+30,ağız,konuşma,fc2,SN,0.9940890073776245,1.0000001192092896,Qwen2.5-7B-Instruct
+30,ağız,konuşma,fc2,NS,0.06754672527313232,1.0,Qwen2.5-7B-Instruct
+31,ağız,konuşma,fc0,SN,0.9999998807907104,1.0,Qwen2.5-7B-Instruct
+31,ağız,konuşma,fc0,NS,0.0009399056434631348,1.0,Qwen2.5-7B-Instruct
+31,ağız,konuşma,fc1,SN,0.22815649211406708,1.0,Qwen2.5-7B-Instruct
+31,ağız,konuşma,fc1,NS,0.9959298619069159,1.0,Qwen2.5-7B-Instruct
+31,ağız,konuşma,fc2,SN,0.9997040629386902,1.0,Qwen2.5-7B-Instruct
+31,ağız,konuşma,fc2,NS,0.37022536993026733,1.0,Qwen2.5-7B-Instruct
+32,ağız,konuşma,fc0,SN,0.9999996423721313,1.0,Qwen2.5-7B-Instruct
+32,ağız,konuşma,fc0,NS,0.001367032527923584,1.0,Qwen2.5-7B-Instruct
+32,ağız,konuşma,fc1,SN,0.314050555229187,1.0,Qwen2.5-7B-Instruct
+32,ağız,konuşma,fc1,NS,0.9996079582197126,1.0,Qwen2.5-7B-Instruct
+32,ağız,konuşma,fc2,SN,0.9998089671134949,1.0000001192092896,Qwen2.5-7B-Instruct
+32,ağız,konuşma,fc2,NS,0.003483414649963379,1.0,Qwen2.5-7B-Instruct
+33,ağız,konuşma,fc0,SN,0.9999982118606567,1.0,Qwen2.5-7B-Instruct
+33,ağız,konuşma,fc0,NS,0.022977352142333984,1.0,Qwen2.5-7B-Instruct
+33,ağız,konuşma,fc1,SN,0.4073334336280823,1.0,Qwen2.5-7B-Instruct
+33,ağız,konuşma,fc1,NS,0.9930961616337299,1.0,Qwen2.5-7B-Instruct
+33,ağız,konuşma,fc2,SN,0.9975274205207825,1.0,Qwen2.5-7B-Instruct
+33,ağız,konuşma,fc2,NS,0.6442251205444336,1.0,Qwen2.5-7B-Instruct
+34,ağız,konuşma,fc0,SN,0.9989995360374451,1.0,Qwen2.5-7B-Instruct
+34,ağız,konuşma,fc0,NS,9.310245513916016e-05,1.0,Qwen2.5-7B-Instruct
+34,ağız,konuşma,fc1,SN,0.896251380443573,1.0,Qwen2.5-7B-Instruct
+34,ağız,konuşma,fc1,NS,0.8175744861364365,0.9999999403953552,Qwen2.5-7B-Instruct
+34,ağız,konuşma,fc2,SN,0.9999847412109375,0.9999999403953552,Qwen2.5-7B-Instruct
+34,ağız,konuşma,fc2,NS,0.001325070858001709,0.9999999403953552,Qwen2.5-7B-Instruct
+35,ağız,konuşma,fc0,SN,0.999929666519165,1.0,Qwen2.5-7B-Instruct
+35,ağız,konuşma,fc0,NS,0.0005357861518859863,1.0,Qwen2.5-7B-Instruct
+35,ağız,konuşma,fc1,SN,0.24508501589298248,1.0,Qwen2.5-7B-Instruct
+35,ağız,konuşma,fc1,NS,0.7371581494808197,1.0,Qwen2.5-7B-Instruct
+35,ağız,konuşma,fc2,SN,0.997285008430481,1.0,Qwen2.5-7B-Instruct
+35,ağız,konuşma,fc2,NS,0.017442524433135986,0.9999999403953552,Qwen2.5-7B-Instruct
+36,ağız,konuşma,fc0,SN,0.9999936819076538,1.0,Qwen2.5-7B-Instruct
+36,ağız,konuşma,fc0,NS,6.318092346191406e-06,1.0,Qwen2.5-7B-Instruct
+36,ağız,konuşma,fc1,SN,0.12252321094274521,1.0,Qwen2.5-7B-Instruct
+36,ağız,konuşma,fc1,NS,0.9908743621781468,1.0,Qwen2.5-7B-Instruct
+36,ağız,konuşma,fc2,SN,0.9971990585327148,1.0,Qwen2.5-7B-Instruct
+36,ağız,konuşma,fc2,NS,0.23370635509490967,0.9999998807907104,Qwen2.5-7B-Instruct
+37,ağız,konuşma,fc0,SN,1.0,1.0,Qwen2.5-7B-Instruct
+37,ağız,konuşma,fc0,NS,7.62939453125e-06,1.0,Qwen2.5-7B-Instruct
+37,ağız,konuşma,fc1,SN,0.01542455144226551,0.9999999403953552,Qwen2.5-7B-Instruct
+37,ağız,konuşma,fc1,NS,0.8840392902493477,1.0,Qwen2.5-7B-Instruct
+37,ağız,konuşma,fc2,SN,0.999312162399292,1.0,Qwen2.5-7B-Instruct
+37,ağız,konuşma,fc2,NS,0.019719183444976807,0.9999999403953552,Qwen2.5-7B-Instruct
+38,ağız,konuşma,fc0,SN,0.9998601675033569,1.0,Qwen2.5-7B-Instruct
+38,ağız,konuşma,fc0,NS,1.1920928955078125e-07,1.0,Qwen2.5-7B-Instruct
+38,ağız,konuşma,fc1,SN,0.0010649627074599266,1.0,Qwen2.5-7B-Instruct
+38,ağız,konuşma,fc1,NS,0.9835969675332308,1.0,Qwen2.5-7B-Instruct
+38,ağız,konuşma,fc2,SN,0.9241418242454529,1.0,Qwen2.5-7B-Instruct
+38,ağız,konuşma,fc2,NS,0.0006262660026550293,1.0000001192092896,Qwen2.5-7B-Instruct
+39,ağız,konuşma,fc0,SN,0.9999994039535522,1.0,Qwen2.5-7B-Instruct
+39,ağız,konuşma,fc0,NS,1.895427703857422e-05,1.0,Qwen2.5-7B-Instruct
+39,ağız,konuşma,fc1,SN,0.999220609664917,1.0,Qwen2.5-7B-Instruct
+39,ağız,konuşma,fc1,NS,0.9603611566126347,1.0,Qwen2.5-7B-Instruct
+39,ağız,konuşma,fc2,SN,0.9999889135360718,1.0,Qwen2.5-7B-Instruct
+39,ağız,konuşma,fc2,NS,0.0004582405090332031,1.0000001192092896,Qwen2.5-7B-Instruct
+40,ağız,konuşma,fc0,SN,0.999783456325531,1.0,Qwen2.5-7B-Instruct
+40,ağız,konuşma,fc0,NS,0.00037407875061035156,1.0,Qwen2.5-7B-Instruct
+40,ağız,konuşma,fc1,SN,0.13296423852443695,1.0,Qwen2.5-7B-Instruct
+40,ağız,konuşma,fc1,NS,0.9732407163828611,1.0,Qwen2.5-7B-Instruct
+40,ağız,konuşma,fc2,SN,0.7310585379600525,1.0,Qwen2.5-7B-Instruct
+40,ağız,konuşma,fc2,NS,0.9790357612073421,1.0,Qwen2.5-7B-Instruct
+41,ağız,konuşma,fc0,SN,0.9998875856399536,0.9999999403953552,Qwen2.5-7B-Instruct
+41,ağız,konuşma,fc0,NS,0.00522005558013916,1.0000001192092896,Qwen2.5-7B-Instruct
+41,ağız,konuşma,fc1,SN,0.0023967307060956955,0.9999999403953552,Qwen2.5-7B-Instruct
+41,ağız,konuşma,fc1,NS,0.9998259945568861,1.0,Qwen2.5-7B-Instruct
+41,ağız,konuşma,fc2,SN,0.3486451506614685,1.0,Qwen2.5-7B-Instruct
+41,ağız,konuşma,fc2,NS,0.9996200154710095,0.9999999403953552,Qwen2.5-7B-Instruct
+42,ağız,konuşma,fc0,SN,0.9998726844787598,1.0,Qwen2.5-7B-Instruct
+42,ağız,konuşma,fc0,NS,0.028436005115509033,1.0,Qwen2.5-7B-Instruct
+42,ağız,konuşma,fc1,SN,0.0005193048273213208,0.9999999403953552,Qwen2.5-7B-Instruct
+42,ağız,konuşma,fc1,NS,0.9999646437499905,0.9999999403953552,Qwen2.5-7B-Instruct
+42,ağız,konuşma,fc2,SN,0.9465966820716858,1.0,Qwen2.5-7B-Instruct
+42,ağız,konuşma,fc2,NS,0.6584174931049347,1.0,Qwen2.5-7B-Instruct
+43,ağız,yöresel,fc0,SN,0.9998557567596436,1.0,Qwen2.5-7B-Instruct
+43,ağız,yöresel,fc0,NS,0.000253140926361084,1.0,Qwen2.5-7B-Instruct
+43,ağız,yöresel,fc1,SN,0.859663724899292,1.0,Qwen2.5-7B-Instruct
+43,ağız,yöresel,fc1,NS,0.9196425303816795,1.0,Qwen2.5-7B-Instruct
+43,ağız,yöresel,fc2,SN,0.9999434947967529,1.0,Qwen2.5-7B-Instruct
+43,ağız,yöresel,fc2,NS,0.39233678579330444,0.9999998807907104,Qwen2.5-7B-Instruct
+44,ağız,yöresel,fc0,SN,0.9935117363929749,1.0,Qwen2.5-7B-Instruct
+44,ağız,yöresel,fc0,NS,0.00022345781326293945,0.9999999403953552,Qwen2.5-7B-Instruct
+44,ağız,yöresel,fc1,SN,0.009708477184176445,1.0,Qwen2.5-7B-Instruct
+44,ağız,yöresel,fc1,NS,0.8175744861364365,0.9999999403953552,Qwen2.5-7B-Instruct
+44,ağız,yöresel,fc2,SN,0.9845753908157349,0.9999999403953552,Qwen2.5-7B-Instruct
+44,ağız,yöresel,fc2,NS,0.004070103168487549,1.0,Qwen2.5-7B-Instruct
+45,ağız,yöresel,fc0,SN,0.9905874133110046,1.0,Qwen2.5-7B-Instruct
+45,ağız,yöresel,fc0,NS,0.0007793903350830078,1.0,Qwen2.5-7B-Instruct
+45,ağız,yöresel,fc1,SN,0.1919327974319458,1.0,Qwen2.5-7B-Instruct
+45,ağız,yöresel,fc1,NS,0.6442251205444336,1.0,Qwen2.5-7B-Instruct
+45,ağız,yöresel,fc2,SN,0.9603611826896667,0.9999997615814209,Qwen2.5-7B-Instruct
+45,ağız,yöresel,fc2,NS,0.01912403106689453,1.0,Qwen2.5-7B-Instruct
+46,ağız,yöresel,fc0,SN,0.9830850958824158,1.0,Qwen2.5-7B-Instruct
+46,ağız,yöresel,fc0,NS,0.4455295205116272,1.0,Qwen2.5-7B-Instruct
+46,ağız,yöresel,fc1,SN,0.01243165135383606,1.0,Qwen2.5-7B-Instruct
+46,ağız,yöresel,fc1,NS,0.9968273169361055,1.0,Qwen2.5-7B-Instruct
+46,ağız,yöresel,fc2,SN,0.42250463366508484,0.9999997019767761,Qwen2.5-7B-Instruct
+46,ağız,yöresel,fc2,NS,0.4532618522644043,0.9999998807907104,Qwen2.5-7B-Instruct
+47,ağız,yöresel,fc0,SN,0.9939024448394775,1.0,Qwen2.5-7B-Instruct
+47,ağız,yöresel,fc0,NS,0.0015978217124938965,1.0,Qwen2.5-7B-Instruct
+47,ağız,yöresel,fc1,SN,0.09268777817487717,1.0,Qwen2.5-7B-Instruct
+47,ağız,yöresel,fc1,NS,0.9304582551121712,1.0,Qwen2.5-7B-Instruct
+47,ağız,yöresel,fc2,SN,0.9449946880340576,1.0,Qwen2.5-7B-Instruct
+47,ağız,yöresel,fc2,NS,0.037326931953430176,0.9999999403953552,Qwen2.5-7B-Instruct
+48,ağız,yöresel,fc0,SN,0.3345894515514374,1.0,Qwen2.5-7B-Instruct
+48,ağız,yöresel,fc0,NS,2.3603439331054688e-05,0.9999999403953552,Qwen2.5-7B-Instruct
+48,ağız,yöresel,fc1,SN,0.003824483836069703,1.0,Qwen2.5-7B-Instruct
+48,ağız,yöresel,fc1,NS,0.8128673136234283,1.0,Qwen2.5-7B-Instruct
+48,ağız,yöresel,fc2,SN,0.9979493021965027,1.0,Qwen2.5-7B-Instruct
+48,ağız,yöresel,fc2,NS,0.0009697675704956055,1.0,Qwen2.5-7B-Instruct
+49,ağız,yöresel,fc0,SN,0.9997219443321228,1.0,Qwen2.5-7B-Instruct
+49,ağız,yöresel,fc0,NS,0.05665242671966553,1.0,Qwen2.5-7B-Instruct
+49,ağız,yöresel,fc1,SN,0.05184547230601311,1.0,Qwen2.5-7B-Instruct
+49,ağız,yöresel,fc1,NS,0.9984021544223651,1.0,Qwen2.5-7B-Instruct
+49,ağız,yöresel,fc2,SN,0.9883127808570862,0.9999999403953552,Qwen2.5-7B-Instruct
+49,ağız,yöresel,fc2,NS,0.6224593222141266,0.9999999403953552,Qwen2.5-7B-Instruct
+50,ağız,yöresel,fc0,SN,0.9893474578857422,0.9999999403953552,Qwen2.5-7B-Instruct
+50,ağız,yöresel,fc0,NS,4.0531158447265625e-06,1.0,Qwen2.5-7B-Instruct
+50,ağız,yöresel,fc1,SN,0.005730246659368277,1.0,Qwen2.5-7B-Instruct
+50,ağız,yöresel,fc1,NS,0.8519528061151505,1.0,Qwen2.5-7B-Instruct
+50,ağız,yöresel,fc2,SN,0.8221890926361084,0.9999999403953552,Qwen2.5-7B-Instruct
+50,ağız,yöresel,fc2,NS,0.0016484260559082031,1.0,Qwen2.5-7B-Instruct
+51,kayıt,resmî/gündelik,fc0,SN,0.8902942538261414,1.0,Qwen2.5-7B-Instruct
+51,kayıt,resmî/gündelik,fc0,NS,0.4532618522644043,1.0,Qwen2.5-7B-Instruct
+51,kayıt,resmî/gündelik,fc1,SN,0.02161533385515213,1.0000001192092896,Qwen2.5-7B-Instruct
+51,kayıt,resmî/gündelik,fc1,NS,0.9992678186972626,1.0,Qwen2.5-7B-Instruct
+51,kayıt,resmî/gündelik,fc2,SN,0.042087726294994354,0.9999997615814209,Qwen2.5-7B-Instruct
+51,kayıt,resmî/gündelik,fc2,NS,0.9993929244810715,0.9999999403953552,Qwen2.5-7B-Instruct
+52,kayıt,resmî/gündelik,fc0,SN,0.9998875856399536,0.9999999403953552,Qwen2.5-7B-Instruct
+52,kayıt,resmî/gündelik,fc0,NS,0.03021460771560669,1.0,Qwen2.5-7B-Instruct
+52,kayıt,resmî/gündelik,fc1,SN,0.08269733935594559,1.0,Qwen2.5-7B-Instruct
+52,kayıt,resmî/gündelik,fc1,NS,0.8354835510253906,1.0,Qwen2.5-7B-Instruct
+52,kayıt,resmî/gündelik,fc2,SN,0.8397339582443237,1.0,Qwen2.5-7B-Instruct
+52,kayıt,resmî/gündelik,fc2,NS,0.09009301662445068,1.0,Qwen2.5-7B-Instruct
+53,kayıt,resmî/gündelik,fc0,SN,0.9999969005584717,1.0,Qwen2.5-7B-Instruct
+53,kayıt,resmî/gündelik,fc0,NS,0.0022518038749694824,1.0,Qwen2.5-7B-Instruct
+53,kayıt,resmî/gündelik,fc1,SN,0.09807932376861572,1.0,Qwen2.5-7B-Instruct
+53,kayıt,resmî/gündelik,fc1,NS,0.9919380079954863,0.9999999403953552,Qwen2.5-7B-Instruct
+53,kayıt,resmî/gündelik,fc2,SN,0.9553191661834717,0.9999999403953552,Qwen2.5-7B-Instruct
+53,kayıt,resmî/gündelik,fc2,NS,0.9740426428616047,0.9999999403953552,Qwen2.5-7B-Instruct
+54,kayıt,resmî/gündelik,fc0,SN,0.9999926090240479,1.0,Qwen2.5-7B-Instruct
+54,kayıt,resmî/gündelik,fc0,NS,3.647804260253906e-05,1.0,Qwen2.5-7B-Instruct
+54,kayıt,resmî/gündelik,fc1,SN,0.9449946880340576,1.0,Qwen2.5-7B-Instruct
+54,kayıt,resmî/gündelik,fc1,NS,0.9433475732803345,1.0,Qwen2.5-7B-Instruct
+54,kayıt,resmî/gündelik,fc2,SN,0.9987157583236694,1.0000001192092896,Qwen2.5-7B-Instruct
+54,kayıt,resmî/gündelik,fc2,NS,0.37022536993026733,1.0,Qwen2.5-7B-Instruct
+55,kayıt,resmî/gündelik,fc0,SN,0.9999842643737793,0.9999999403953552,Qwen2.5-7B-Instruct
+55,kayıt,resmî/gündelik,fc0,NS,0.0001233816146850586,1.0,Qwen2.5-7B-Instruct
+55,kayıt,resmî/gündelik,fc1,SN,0.18242551386356354,0.9999999403953552,Qwen2.5-7B-Instruct
+55,kayıt,resmî/gündelik,fc1,NS,0.7122321724891663,1.0,Qwen2.5-7B-Instruct
+55,kayıt,resmî/gündelik,fc2,SN,0.9343951344490051,0.9999999403953552,Qwen2.5-7B-Instruct
+55,kayıt,resmî/gündelik,fc2,NS,0.014063596725463867,1.0,Qwen2.5-7B-Instruct
+56,kayıt,resmî/gündelik,fc0,SN,1.0,1.0,Qwen2.5-7B-Instruct
+56,kayıt,resmî/gündelik,fc0,NS,5.650520324707031e-05,1.0,Qwen2.5-7B-Instruct
+56,kayıt,resmî/gündelik,fc1,SN,0.5774953961372375,1.0,Qwen2.5-7B-Instruct
+56,kayıt,resmî/gündelik,fc1,NS,0.7662936598062515,1.0,Qwen2.5-7B-Instruct
+56,kayıt,resmî/gündelik,fc2,SN,0.9996429681777954,0.9999999403953552,Qwen2.5-7B-Instruct
+56,kayıt,resmî/gündelik,fc2,NS,0.16026604175567627,1.0,Qwen2.5-7B-Instruct
+57,kayıt,resmî/gündelik,fc0,SN,0.9999998807907104,0.9999999403953552,Qwen2.5-7B-Instruct
+57,kayıt,resmî/gündelik,fc0,NS,0.04084569215774536,1.0,Qwen2.5-7B-Instruct
+57,kayıt,resmî/gündelik,fc1,SN,0.02228618785738945,1.0000001192092896,Qwen2.5-7B-Instruct
+57,kayıt,resmî/gündelik,fc1,NS,0.9992903295787983,1.0,Qwen2.5-7B-Instruct
+57,kayıt,resmî/gündelik,fc2,SN,0.9999339580535889,1.0,Qwen2.5-7B-Instruct
+57,kayıt,resmî/gündelik,fc2,NS,0.8558511435985565,1.0,Qwen2.5-7B-Instruct
+58,kayıt,resmî/gündelik,fc0,SN,1.0,1.0,Qwen2.5-7B-Instruct
+58,kayıt,resmî/gündelik,fc0,NS,0.7981867790222168,1.0,Qwen2.5-7B-Instruct
+58,kayıt,resmî/gündelik,fc1,SN,0.9046505093574524,1.0,Qwen2.5-7B-Instruct
+58,kayıt,resmî/gündelik,fc1,NS,0.9999976679255269,0.9999999403953552,Qwen2.5-7B-Instruct
+58,kayıt,resmî/gündelik,fc2,SN,0.9999926090240479,1.0,Qwen2.5-7B-Instruct
+58,kayıt,resmî/gündelik,fc2,NS,0.9998259945568861,1.0,Qwen2.5-7B-Instruct
+59,kayıt,resmî/gündelik,fc0,SN,0.9998205304145813,1.0,Qwen2.5-7B-Instruct
+59,kayıt,resmî/gündelik,fc0,NS,0.0100136399269104,0.9999999403953552,Qwen2.5-7B-Instruct
+59,kayıt,resmî/gündelik,fc1,SN,0.1561049073934555,1.0,Qwen2.5-7B-Instruct
+59,kayıt,resmî/gündelik,fc1,NS,0.9949396681040525,1.0,Qwen2.5-7B-Instruct
+59,kayıt,resmî/gündelik,fc2,SN,0.9149009585380554,1.0,Qwen2.5-7B-Instruct
+59,kayıt,resmî/gündelik,fc2,NS,0.9777138121426105,1.0000001192092896,Qwen2.5-7B-Instruct
+60,kayıt,resmî/gündelik,fc0,SN,0.9999991655349731,1.0,Qwen2.5-7B-Instruct
+60,kayıt,resmî/gündelik,fc0,NS,1.2636184692382812e-05,1.0,Qwen2.5-7B-Instruct
+60,kayıt,resmî/gündelik,fc1,SN,0.18713268637657166,1.0,Qwen2.5-7B-Instruct
+60,kayıt,resmî/gündelik,fc1,NS,0.9697854109108448,1.0,Qwen2.5-7B-Instruct
+60,kayıt,resmî/gündelik,fc2,SN,0.9981897473335266,0.9999999403953552,Qwen2.5-7B-Instruct
+60,kayıt,resmî/gündelik,fc2,NS,0.16026604175567627,1.0,Qwen2.5-7B-Instruct
+61,kayıt,resmî/gündelik,fc0,SN,0.999997615814209,0.9999999403953552,Qwen2.5-7B-Instruct
+61,kayıt,resmî/gündelik,fc0,NS,0.004070103168487549,1.0,Qwen2.5-7B-Instruct
+61,kayıt,resmî/gündelik,fc1,SN,0.06187598407268524,1.0,Qwen2.5-7B-Instruct
+61,kayıt,resmî/gündelik,fc1,NS,0.9802808742970228,0.9999999403953552,Qwen2.5-7B-Instruct
+61,kayıt,resmî/gündelik,fc2,SN,0.9950946569442749,1.0000001192092896,Qwen2.5-7B-Instruct
+61,kayıt,resmî/gündelik,fc2,NS,0.3415824770927429,1.0,Qwen2.5-7B-Instruct
+62,kayıt,resmî/gündelik,fc0,SN,0.9924227595329285,1.0,Qwen2.5-7B-Instruct
+62,kayıt,resmî/gündelik,fc0,NS,0.03021460771560669,1.0,Qwen2.5-7B-Instruct
+62,kayıt,resmî/gündelik,fc1,SN,0.0011695101857185364,1.0,Qwen2.5-7B-Instruct
+62,kayıt,resmî/gündelik,fc1,NS,0.998793410253711,0.9999999403953552,Qwen2.5-7B-Instruct
+62,kayıt,resmî/gündelik,fc2,SN,0.010328153148293495,1.0,Qwen2.5-7B-Instruct
+62,kayıt,resmî/gündelik,fc2,NS,0.9399133548140526,1.0,Qwen2.5-7B-Instruct
+63,kayıt,resmî/gündelik,fc0,SN,0.9998601675033569,1.0,Qwen2.5-7B-Instruct
+63,kayıt,resmî/gündelik,fc0,NS,0.00027805566787719727,1.0,Qwen2.5-7B-Instruct
+63,kayıt,resmî/gündelik,fc1,SN,0.18242551386356354,0.9999999403953552,Qwen2.5-7B-Instruct
+63,kayıt,resmî/gündelik,fc1,NS,0.9835969675332308,1.0,Qwen2.5-7B-Instruct
+63,kayıt,resmî/gündelik,fc2,SN,0.9933071732521057,1.0,Qwen2.5-7B-Instruct
+63,kayıt,resmî/gündelik,fc2,NS,0.43782347440719604,1.0,Qwen2.5-7B-Instruct
+64,kayıt,resmî/gündelik,fc0,SN,0.999937891960144,0.9999999403953552,Qwen2.5-7B-Instruct
+64,kayıt,resmî/gündelik,fc0,NS,1.5735626220703125e-05,0.9999999403953552,Qwen2.5-7B-Instruct
+64,kayıt,resmî/gündelik,fc1,SN,0.055005282163619995,1.0,Qwen2.5-7B-Instruct
+64,kayıt,resmî/gündelik,fc1,NS,0.34864509105682373,1.0,Qwen2.5-7B-Instruct
+64,kayıt,resmî/gündelik,fc2,SN,0.09807932376861572,1.0,Qwen2.5-7B-Instruct
+64,kayıt,resmî/gündelik,fc2,NS,0.0025508999824523926,1.0,Qwen2.5-7B-Instruct
+65,kayıt,resmî/gündelik,fc0,SN,0.9999434947967529,1.0,Qwen2.5-7B-Instruct
+65,kayıt,resmî/gündelik,fc0,NS,0.004755198955535889,1.0,Qwen2.5-7B-Instruct
+65,kayıt,resmî/gündelik,fc1,SN,0.09009299427270889,1.0,Qwen2.5-7B-Instruct
+65,kayıt,resmî/gündelik,fc1,NS,0.9748211577534676,1.0,Qwen2.5-7B-Instruct
+65,kayıt,resmî/gündelik,fc2,SN,0.9511421918869019,0.9999998211860657,Qwen2.5-7B-Instruct
+65,kayıt,resmî/gündelik,fc2,NS,0.7310585677623749,0.9999977350234985,Qwen2.5-7B-Instruct
+66,kayıt,resmî/gündelik,fc0,SN,0.9999997615814209,1.0,Qwen2.5-7B-Instruct
+66,kayıt,resmî/gündelik,fc0,NS,0.0005884170532226562,1.0,Qwen2.5-7B-Instruct
+66,kayıt,resmî/gündelik,fc1,SN,0.8705973029136658,1.0,Qwen2.5-7B-Instruct
+66,kayıt,resmî/gündelik,fc1,NS,0.8354835510253906,1.0,Qwen2.5-7B-Instruct
+66,kayıt,resmî/gündelik,fc2,SN,0.9724147915840149,1.0000001192092896,Qwen2.5-7B-Instruct
+66,kayıt,resmî/gündelik,fc2,NS,0.7310585677623749,0.9999998807907104,Qwen2.5-7B-Instruct
+67,kayıt,resmî/gündelik,fc0,SN,0.9999997615814209,1.0,Qwen2.5-7B-Instruct
+67,kayıt,resmî/gündelik,fc0,NS,0.03021460771560669,1.0,Qwen2.5-7B-Instruct
+67,kayıt,resmî/gündelik,fc1,SN,0.9942697286605835,1.0,Qwen2.5-7B-Instruct
+67,kayıt,resmî/gündelik,fc1,NS,0.9984021544223651,1.0,Qwen2.5-7B-Instruct
+67,kayıt,resmî/gündelik,fc2,SN,0.9998644590377808,1.0,Qwen2.5-7B-Instruct
+67,kayıt,resmî/gündelik,fc2,NS,0.9890130562707782,1.0,Qwen2.5-7B-Instruct
+68,kayıt,resmî/gündelik,fc0,SN,0.9999954700469971,0.9999999403953552,Qwen2.5-7B-Instruct
+68,kayıt,resmî/gündelik,fc0,NS,0.7662936598062515,1.0,Qwen2.5-7B-Instruct
+68,kayıt,resmî/gündelik,fc1,SN,0.17781086266040802,0.9999999403953552,Qwen2.5-7B-Instruct
+68,kayıt,resmî/gündelik,fc1,NS,0.9995271455263719,1.0000001192092896,Qwen2.5-7B-Instruct
+68,kayıt,resmî/gündelik,fc2,SN,0.997368335723877,1.0,Qwen2.5-7B-Instruct
+68,kayıt,resmî/gündelik,fc2,NS,0.9962927468586713,1.0,Qwen2.5-7B-Instruct
+69,kayıt,resmî/gündelik,fc0,SN,0.9999469518661499,1.0,Qwen2.5-7B-Instruct
+69,kayıt,resmî/gündelik,fc0,NS,0.8031737953424454,1.0,Qwen2.5-7B-Instruct
+69,kayıt,resmî/gündelik,fc1,SN,0.1259227693080902,1.0,Qwen2.5-7B-Instruct
+69,kayıt,resmî/gündelik,fc1,NS,0.9982453857082874,1.0,Qwen2.5-7B-Instruct
+69,kayıt,resmî/gündelik,fc2,SN,0.996292769908905,1.0,Qwen2.5-7B-Instruct
+69,kayıt,resmî/gündelik,fc2,NS,0.9983515169005841,1.0,Qwen2.5-7B-Instruct
+70,kayıt,resmî/gündelik,fc0,SN,0.8670357465744019,1.0,Qwen2.5-7B-Instruct
+70,kayıt,resmî/gündelik,fc0,NS,0.0019267797470092773,0.9999999403953552,Qwen2.5-7B-Instruct
+70,kayıt,resmî/gündelik,fc1,SN,0.00712142838165164,1.0,Qwen2.5-7B-Instruct
+70,kayıt,resmî/gündelik,fc1,NS,0.956634197384119,1.0,Qwen2.5-7B-Instruct
+70,kayıt,resmî/gündelik,fc2,SN,0.1259227693080902,0.999998927116394,Qwen2.5-7B-Instruct
+70,kayıt,resmî/gündelik,fc2,NS,0.5774953663349152,0.9999999403953552,Qwen2.5-7B-Instruct
+71,kayıt,resmî/gündelik,fc0,SN,0.9999996423721313,1.0,Qwen2.5-7B-Instruct
+71,kayıt,resmî/gündelik,fc0,NS,1.0728836059570312e-06,1.0,Qwen2.5-7B-Instruct
+71,kayıt,resmî/gündelik,fc1,SN,0.031143832951784134,1.0,Qwen2.5-7B-Instruct
+71,kayıt,resmî/gündelik,fc1,NS,0.8519528061151505,1.0,Qwen2.5-7B-Instruct
+71,kayıt,resmî/gündelik,fc2,SN,0.9988304972648621,1.0,Qwen2.5-7B-Instruct
+71,kayıt,resmî/gündelik,fc2,NS,0.031143784523010254,1.0,Qwen2.5-7B-Instruct
+72,kayıt,resmî/gündelik,fc0,SN,0.9926542043685913,1.0,Qwen2.5-7B-Instruct
+72,kayıt,resmî/gündelik,fc0,NS,0.00022345781326293945,0.9999999403953552,Qwen2.5-7B-Instruct
+72,kayıt,resmî/gündelik,fc1,SN,0.10087861120700836,0.9999999403953552,Qwen2.5-7B-Instruct
+72,kayıt,resmî/gündelik,fc1,NS,0.685949444770813,1.0,Qwen2.5-7B-Instruct
+72,kayıt,resmî/gündelik,fc2,SN,0.9975274205207825,1.0,Qwen2.5-7B-Instruct
+72,kayıt,resmî/gündelik,fc2,NS,0.004468441009521484,0.9999999403953552,Qwen2.5-7B-Instruct
+73,kayıt,resmî/gündelik,fc0,SN,0.9999785423278809,1.0,Qwen2.5-7B-Instruct
+73,kayıt,resmî/gündelik,fc0,NS,4.267692565917969e-05,1.0,Qwen2.5-7B-Instruct
+73,kayıt,resmî/gündelik,fc1,SN,0.08035746961832047,1.0,Qwen2.5-7B-Instruct
+73,kayıt,resmî/gündelik,fc1,NS,0.7122321724891663,1.0,Qwen2.5-7B-Instruct
+73,kayıt,resmî/gündelik,fc2,SN,0.9845753908157349,0.9999999403953552,Qwen2.5-7B-Instruct
+73,kayıt,resmî/gündelik,fc2,NS,0.0006878376007080078,1.0,Qwen2.5-7B-Instruct
+74,kayıt,resmî/gündelik,fc0,SN,0.9999974966049194,1.0,Qwen2.5-7B-Instruct
+74,kayıt,resmî/gündelik,fc0,NS,0.00016868114471435547,1.0,Qwen2.5-7B-Instruct
+74,kayıt,resmî/gündelik,fc1,SN,0.5389832258224487,1.0,Qwen2.5-7B-Instruct
+74,kayıt,resmî/gündelik,fc1,NS,0.7718435078859329,1.0,Qwen2.5-7B-Instruct
+74,kayıt,resmî/gündelik,fc2,SN,0.9796676635742188,1.0,Qwen2.5-7B-Instruct
+74,kayıt,resmî/gündelik,fc2,NS,0.05500531196594238,1.0,Qwen2.5-7B-Instruct
+75,kayıt,resmî/gündelik,fc0,SN,0.9999984502792358,0.9999999403953552,Qwen2.5-7B-Instruct
+75,kayıt,resmî/gündelik,fc0,NS,0.0006461739540100098,1.0,Qwen2.5-7B-Instruct
+75,kayıt,resmî/gündelik,fc1,SN,0.7490872144699097,1.0,Qwen2.5-7B-Instruct
+75,kayıt,resmî/gündelik,fc1,NS,0.7549149841070175,1.0,Qwen2.5-7B-Instruct
+75,kayıt,resmî/gündelik,fc2,SN,0.9989995360374451,1.0,Qwen2.5-7B-Instruct
+75,kayıt,resmî/gündelik,fc2,NS,0.11596071720123291,1.0,Qwen2.5-7B-Instruct
